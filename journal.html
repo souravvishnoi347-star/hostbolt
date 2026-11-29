@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal — Field Notes on AI That Actually Ships | Hostbolt</title>
+    <meta name="description" content="Playbooks, teardowns, and lessons from building WhatsApp AI agents, custom ERPs, and SEO/AEO/GEO web systems at Hostbolt.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hostbolt.in/journal.html">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Hostbolt Engineering & AI Journal",
+      "url": "https://hostbolt.in/journal.html",
+      "publisher": { "@type": "Organization", "name": "Hostbolt" },
+      "blogPost": [
+        { "@type": "BlogPosting", "headline": "The 5 automations every 20-person team should run first", "datePublished": "2026-11-22", "author": { "@type": "Organization", "name": "Hostbolt" } },
+        { "@type": "BlogPosting", "headline": "Agents vs. workflows: when you actually need an AI agent", "datePublished": "2026-11-18", "author": { "@type": "Organization", "name": "Hostbolt" } },
+        { "@type": "BlogPosting", "headline": "How we measure ROI on automation projects", "datePublished": "2026-11-12", "author": { "@type": "Organization", "name": "Hostbolt" } },
+        { "@type": "BlogPosting", "headline": "Guardrails 101: keeping AI on-brand and on-policy", "datePublished": "2026-11-05", "author": { "@type": "Organization", "name": "Hostbolt" } },
+        { "@type": "BlogPosting", "headline": "SEO, AEO & GEO in 2026: ranking on Google & AI search", "datePublished": "2026-10-28", "author": { "@type": "Organization", "name": "Hostbolt" } }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-[#0052FF] selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <img src="logo-mark.png" alt="Hostbolt" class="h-7 w-7 object-contain" onerror="this.style.display='none'; document.getElementById('logo-mark').classList.remove('hidden');">
+                <span id="logo-mark" class="hidden w-7 h-7 rounded-md bg-[#0052FF] text-white flex items-center justify-center font-display font-extrabold text-sm">H</span>
+                <span class="font-display text-lg font-extrabold tracking-tight text-slate-900">Hostbolt<span class="text-[#0052FF]">.</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium" aria-label="Primary Navigation">
+                <a href="work.html" class="nav-link">Work</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="journal.html" class="nav-link active">Journal</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <span class="hidden lg:inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold text-slate-500 tracking-wider">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    BOOKING Q1 2027
+                </span>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-[#0052FF] hover:bg-[#0040CC] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm">
+                    Start a project
+                    <span class="bg-white/20 rounded px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Toggle Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="work.html" class="block text-slate-600">Work</a>
+            <a href="services.html" class="block text-slate-600">Services</a>
+            <a href="about.html" class="block text-slate-600">About</a>
+            <a href="journal.html" class="block text-[#0052FF] font-bold">Journal</a>
+            <a href="contact.html" class="block text-slate-600">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section data-build-stage class="cursor-stage hero-ambient pt-14 pb-20 sm:pt-20 sm:pb-24 px-5 sm:px-6 border-b border-slate-200/80 overflow-hidden">
+            <div class="max-w-6xl mx-auto">
+                <!-- Header Block -->
+                <div class="max-w-3xl mb-12">
+                    <div data-build-tag class="inline-block mb-5">
+                        <span class="section-tag">[01] JOURNAL</span>
+                    </div>
+                    <h1 data-build-headline class="font-display text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight text-slate-900 leading-[1.04] mb-5">
+                        Field notes on AI that actually ships.
+                    </h1>
+                    <p data-build-sub class="text-sm sm:text-base text-slate-500 font-medium leading-relaxed max-w-md">
+                        Playbooks, teardowns and lessons from building automation systems that real teams depend on.
+                    </p>
+                </div>
+
+                <!-- Featured Article Row (7 cols visual + 5 cols text) -->
+                <article data-build-card onclick="openArticle('five-automations')" class="hb-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer mb-10 bg-white">
+                    <div class="lg:col-span-7 bg-[#F4F7FC] border-b lg:border-b-0 lg:border-r border-slate-200/80 p-8 sm:p-12 flex items-center justify-center min-h-[260px]">
+                        <!-- Clean architectural domino blocks illustration -->
+                        <svg viewBox="0 0 360 180" class="w-full max-w-sm" fill="none">
+                            <rect x="28" y="34" width="46" height="116" rx="4" fill="#FFFFFF" stroke="#0052FF" stroke-width="2.5"/>
+                            <rect x="34" y="42" width="34" height="100" rx="2" fill="#EFF6FF"/>
+                            <rect x="88" y="42" width="44" height="108" rx="4" fill="#E2E8F0" stroke="#CBD5E1"/>
+                            <rect x="146" y="48" width="42" height="102" rx="4" fill="#E2E8F0" stroke="#CBD5E1"/>
+                            <rect x="202" y="54" width="40" height="96" rx="4" fill="#E2E8F0" stroke="#CBD5E1"/>
+                            <rect x="256" y="60" width="38" height="90" rx="4" fill="#E2E8F0" stroke="#CBD5E1"/>
+                        </svg>
+                    </div>
+                    <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-center">
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#0052FF] mb-3">
+                            PLAYBOOK &nbsp;/&nbsp; <span class="text-slate-400">8 MIN READ</span>
+                        </p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-4">
+                            The 5 automations every 20-person team should run first
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-6">
+                            Before you build an AI agent, fix the five workflows that quietly eat a day a week. Here&rsquo;s where we start with every new client.
+                        </p>
+                        <span class="inline-flex items-center gap-2 text-xs font-bold text-slate-900">
+                            Read article <span class="text-[#0052FF]">&rsaquo;</span>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Divider -->
+                <div class="border-t border-slate-200/80 my-10"></div>
+
+                <!-- 3-Column Article Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <!-- Article 2 -->
+                    <article data-build-card onclick="openArticle('agents-vs-workflows')" class="group cursor-pointer">
+                        <div class="rounded-xl bg-[#F4F7FC] border border-slate-200/80 h-44 mb-4 flex items-center justify-center p-6 group-hover:border-[#0052FF]/40 transition-colors">
+                            <svg viewBox="0 0 220 110" class="w-44" fill="none">
+                                <path d="M18 55H84L132 28M84 55L132 82M132 28L182 18M132 28L182 44M132 82L182 68M132 82L182 94" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M18 55H84L132 28L182 18" stroke="#0052FF" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="18" cy="55" r="4" fill="#0F172A"/>
+                                <circle cx="84" cy="55" r="5" fill="#0052FF"/>
+                                <circle cx="132" cy="28" r="4" fill="#0052FF"/>
+                                <circle cx="182" cy="18" r="4" fill="#0052FF"/>
+                                <circle cx="132" cy="82" r="4" fill="#94A3B8"/>
+                            </svg>
+                        </div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#0052FF] mb-2">
+                            GUIDE &nbsp;/&nbsp; <span class="text-slate-400">6 MIN READ</span>
+                        </p>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 leading-snug mb-2 group-hover:text-[#0052FF] transition-colors">
+                            Agents vs. workflows: when you actually need an AI agent
+                        </h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">
+                            Most problems don&rsquo;t need an autonomous agent. A clear workflow with one smart step is cheaper, faster and easier to trust.
+                        </p>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article data-build-card onclick="openArticle('measure-roi')" class="group cursor-pointer">
+                        <div class="rounded-xl bg-[#F4F7FC] border border-slate-200/80 h-44 mb-4 flex items-center justify-center p-6 group-hover:border-[#0052FF]/40 transition-colors">
+                            <svg viewBox="0 0 220 110" class="w-44" fill="none">
+                                <rect x="30" y="76" width="18" height="20" rx="2" fill="#CBD5E1"/>
+                                <rect x="56" y="64" width="18" height="32" rx="2" fill="#CBD5E1"/>
+                                <rect x="82" y="52" width="18" height="44" rx="2" fill="#94A3B8"/>
+                                <rect x="108" y="40" width="18" height="56" rx="2" fill="#94A3B8"/>
+                                <rect x="134" y="28" width="18" height="68" rx="2" fill="#64748B"/>
+                                <rect x="160" y="14" width="18" height="82" rx="2" fill="#0052FF"/>
+                            </svg>
+                        </div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#0052FF] mb-2">
+                            PROCESS &nbsp;/&nbsp; <span class="text-slate-400">5 MIN READ</span>
+                        </p>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 leading-snug mb-2 group-hover:text-[#0052FF] transition-colors">
+                            How we measure ROI on automation projects
+                        </h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">
+                            Hours saved is only the start. We track speed, quality and revenue impact &mdash; and share the numbers every month.
+                        </p>
+                    </article>
+
+                    <!-- Article 4 -->
+                    <article data-build-card onclick="openArticle('guardrails')" class="group cursor-pointer">
+                        <div class="rounded-xl bg-[#F4F7FC] border border-slate-200/80 h-44 mb-4 flex items-center justify-center p-6 group-hover:border-[#0052FF]/40 transition-colors">
+                            <svg viewBox="0 0 220 110" class="w-44" fill="none">
+                                <line x1="20" y1="68" x2="200" y2="42" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="20" y1="78" x2="200" y2="52" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="108" cy="48" r="18" fill="#0052FF"/>
+                                <circle cx="102" cy="42" r="5" fill="#93C5FD" fill-opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#0052FF] mb-2">
+                            GUIDE &nbsp;/&nbsp; <span class="text-slate-400">7 MIN READ</span>
+                        </p>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 leading-snug mb-2 group-hover:text-[#0052FF] transition-colors">
+                            Guardrails 101: keeping AI on-brand and on-policy
+                        </h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">
+                            Confidence thresholds, approval queues and evaluation sets &mdash; the boring parts that make AI safe to ship.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Second Row (SEO/AEO/GEO + Systems) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mt-10">
+                    <article data-build-item onclick="openArticle('seo-aeo-geo')" class="group cursor-pointer">
+                        <div class="rounded-xl bg-[#F4F7FC] border border-slate-200/80 h-44 mb-4 flex items-center justify-center p-6 group-hover:border-[#0052FF]/40 transition-colors">
+                            <div class="grid grid-cols-4 gap-2">
+                                <span class="w-7 h-7 rounded bg-white border border-slate-200"></span>
+                                <span class="w-7 h-7 rounded bg-white border border-slate-200"></span>
+                                <span class="w-7 h-7 rounded bg-white border border-slate-200"></span>
+                                <span class="w-7 h-7 rounded bg-[#0052FF]"></span>
+                                <span class="w-7 h-7 rounded bg-white border border-slate-200"></span>
+                                <span class="w-7 h-7 rounded bg-slate-200"></span>
+                                <span class="w-7 h-7 rounded bg-white border border-slate-200"></span>
+                                <span class="w-7 h-7 rounded bg-white border border-slate-200"></span>
+                            </div>
+                        </div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#0052FF] mb-2">
+                            SEO / AEO / GEO &nbsp;/&nbsp; <span class="text-slate-400">6 MIN READ</span>
+                        </p>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 leading-snug mb-2 group-hover:text-[#0052FF] transition-colors">
+                            SEO, AEO &amp; GEO in 2026: ranking on Google &amp; AI search
+                        </h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">
+                            How JSON-LD schemas, FAQ blocks, and llms.txt get your brand cited by Google, Perplexity, and ChatGPT.
+                        </p>
+                    </article>
+
+                    <article data-build-item onclick="openArticle('qr-checkin')" class="group cursor-pointer">
+                        <div class="rounded-xl bg-[#F4F7FC] border border-slate-200/80 h-44 mb-4 flex items-center justify-center p-6 group-hover:border-[#0052FF]/40 transition-colors">
+                            <div class="bg-white border border-slate-200 rounded-xl px-5 py-3 shadow-sm flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-[#0052FF] text-white font-mono-tech text-xs font-bold flex items-center justify-center">QR</span>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">30-Sec Check-In</p>
+                                    <p class="font-mono-tech text-[10px] text-emerald-600">GST READY</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#0052FF] mb-2">
+                            SYSTEMS &nbsp;/&nbsp; <span class="text-slate-400">4 MIN READ</span>
+                        </p>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 leading-snug mb-2 group-hover:text-[#0052FF] transition-colors">
+                            Replacing hotel front-desk paperwork with QR check-in
+                        </h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">
+                            Inside our hospitality POS architecture: contactless ID verification and instant GST thermal billing.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Article Reader Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" onclick="if(event.target===this) closeArticle()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeArticle()" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">&times;</button>
+            <p id="art-meta" class="font-mono-tech text-[10px] text-[#0052FF] font-bold mb-2"></p>
+            <h3 id="art-title" class="font-display text-2xl font-extrabold text-slate-900 mb-4"></h3>
+            <div id="art-body" class="space-y-4 text-sm text-slate-600 leading-relaxed mb-6"></div>
+            <a href="contact.html" class="inline-block px-5 py-3 rounded-lg bg-[#0052FF] hover:bg-[#0040CC] text-white text-xs font-bold">Discuss this for your business &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Footer with Giant Hostbolt Wordmark -->
+    <footer class="bg-[#F8FAFC] pt-16 sm:pt-20 pb-8 px-5 sm:px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16">
+                <div class="lg:col-span-5">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-4">
+                        Let&rsquo;s automate<br>the busywork.
+                    </h2>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed max-w-sm mb-6">
+                        Book a 15-minute call. We&rsquo;ll map your three biggest automation wins &mdash; free, with no obligation.
+                    </p>
+                    <a href="contact.html" class="inline-flex items-center gap-3 bg-[#0052FF] hover:bg-[#0040CC] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm">
+                        Book a strategy call
+                        <span class="bg-white/20 rounded px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Sitemap</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="index.html" class="hover:text-[#0052FF]">Home</a></li>
+                            <li><a href="work.html" class="hover:text-[#0052FF]">Work</a></li>
+                            <li><a href="services.html" class="hover:text-[#0052FF]">Services</a></li>
+                            <li><a href="about.html" class="hover:text-[#0052FF]">About</a></li>
+                            <li><a href="journal.html" class="text-slate-900 font-bold">Journal</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Company</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="contact.html" class="hover:text-[#0052FF]">Contact</a></li>
+                            <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#0052FF]">hello@hostbolt.in</a></li>
+                            <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#0052FF]">+91 75052 44271</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Social</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="https://www.linkedin.com/company/hostbolt/" target="_blank" rel="noopener" class="hover:text-[#0052FF]">LinkedIn</a></li>
+                            <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#0052FF]">WhatsApp</a></li>
+                            <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#0052FF]">Email</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 pb-8 text-center">
+                <p class="footer-wordmark text-[18vw] sm:text-[15vw] lg:text-[175px]">Hostbolt</p>
+            </div>
+
+            <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[10px] text-slate-400 uppercase tracking-wider">
+                <p>&copy; 2026 HOSTBOLT STUDIO. ALL RIGHTS RESERVED.</p>
+                <p>AI SYSTEMS FOR TEAMS THAT CUT MANUAL WORK</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="skip-build-btn" class="skip-build-btn">&raquo; Skip build</button>
+
+    <script>
+        const ARTICLES = {
+            'five-automations': {
+                meta: 'PLAYBOOK · 8 MIN READ',
+                title: 'The 5 automations every 20-person team should run first',
+                body: `<p>Before investing in complex autonomous agents, fix the five high-frequency bottlenecks: instant WhatsApp lead response, automated CRM stage routing, one-click GST invoicing, daily team summary digests, and follow-up reminders on unpaid quotes.</p>
+                       <p>At Hostbolt, these five workflows routinely save 15–25 hours per week within the first 10 days of deployment.</p>`
+            },
+            'agents-vs-workflows': {
+                meta: 'GUIDE · 6 MIN READ',
+                title: 'Agents vs. workflows: when you actually need an AI agent',
+                body: `<p>Deterministic workflows are faster, cheaper, and 100% predictable for structured tasks like generating GST invoices or syncing form leads.</p>
+                       <p>Use an AI agent when inputs are unstructured—like qualifying 8,500+ WhatsApp real estate buyers who ask open-ended questions about floor plans, budgets, and site visits.</p>`
+            },
+            'measure-roi': {
+                meta: 'PROCESS · 5 MIN READ',
+                title: 'How we measure ROI on automation projects',
+                body: `<p>Hours saved is only the baseline metric. We measure speed-to-lead (seconds instead of hours), pipeline conversion rate, zero-error GST billing, and direct commission-free bookings.</p>`
+            },
+            'guardrails': {
+                meta: 'GUIDE · 7 MIN READ',
+                title: 'Guardrails 101: keeping AI on-brand and on-policy',
+                body: `<p>Every Hostbolt AI agent ships with strict confidence thresholds, human-in-the-loop escalation triggers on WhatsApp, and evaluation test sets so it never hallucinates pricing or inventory.</p>`
+            },
+            'seo-aeo-geo': {
+                meta: 'SEO / AEO / GEO · 6 MIN READ',
+                title: 'SEO, AEO & GEO in 2026: ranking on Google & AI search',
+                body: `<p>Modern visibility spans classic Google search (SEO), answer boxes (AEO), and generative AI citations in ChatGPT, Perplexity, and Google AI Overviews (GEO). We ship every site with JSON-LD schemas, FAQ blocks, sitemaps, and llms.txt.</p>`
+            },
+            'qr-checkin': {
+                meta: 'SYSTEMS · 4 MIN READ',
+                title: 'Replacing hotel front-desk paperwork with QR check-in',
+                body: `<p>Guests scan a desk QR code, submit ID details in 30 seconds, and sync directly with housekeeping status and thermal GST/KOT billing.</p>`
+            }
+        };
+        function openArticle(id) {
+            const a = ARTICLES[id];
+            if (!a) return;
+            document.getElementById('art-meta').textContent = a.meta;
+            document.getElementById('art-title').textContent = a.title;
+            document.getElementById('art-body').innerHTML = a.body;
+            const m = document.getElementById('article-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeArticle() {
+            const m = document.getElementById('article-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+    </script>
+    <script src="scripts.js"></script>
+</body>
+</html>
