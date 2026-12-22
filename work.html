@@ -93,7 +93,7 @@
 
                     <!-- Filter Bar -->
                     <div class="flex flex-wrap gap-2">
-                        <button data-filter="all" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All (13)</button>
+                        <button data-filter="all" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All (14)</button>
                         <button data-filter="ai" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">AI &amp; WhatsApp</button>
                         <button data-filter="software" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Software &amp; ERP</button>
                         <button data-filter="websites" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Websites</button>
@@ -380,6 +380,26 @@
                             Custom-coded travel showcase engineered for sub-second loads, rich media storytelling, and instant inquiry routing.
                         </p>
                     </article>
+
+                    <!-- 14: Trovenza Travel Website -->
+                    <article data-build-item tabindex="0" role="button" onclick="openProjectModal('trovenza')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('trovenza');}" data-category="websites" class="work-item group cursor-pointer">
+                        <div class="relative rounded-2xl bg-[#EEEEEA] border border-[#DFDFD5] aspect-[16/10] mb-4 overflow-hidden group-hover:border-[#4F46E5]/40 transition-colors">
+                            <video src="videos/11_trovenza_website_portfolio.mp4" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                            <div class="absolute top-4 left-4 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] flex items-center gap-2">
+                                <img src="clients-logos/trovenza.png" alt="Trovenza Logo" class="h-4 w-auto object-contain">
+                                <span class="font-mono-tech text-[10px] font-bold text-[#4F46E5]">TRAVEL &amp; TOURS WEB</span>
+                            </div>
+                        </div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                            TROVENZA &nbsp;/&nbsp; <span class="text-[#4F46E5]">TRAVEL PLATFORM</span>
+                        </p>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#4F46E5] transition-colors">
+                            Luxury expedition &amp; tour booking portal
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+                            Custom travel platform for Trovenza featuring curated Himalayan &amp; Char Dham packages, fleet showcases, and instant WhatsApp quotes.
+                        </p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -624,6 +644,15 @@
                 highlights: ['Rich visual storytelling & gallery layout', 'Mobile-optimized booking flow', 'Direct WhatsApp & call handoff'],
                 tags: ['Tourism', 'Responsive Web', 'SEO'],
                 videoUrl: 'videos/08_safari_3_portfolio.mp4'
+            },
+            'trovenza': {
+                badge: 'Website · Travel & Expeditions',
+                title: 'Trovenza — Travel & Tour Booking Portal',
+                metric: 'Curated Packages + Instant Quotes',
+                summary: 'Custom travel platform built for Trovenza Pvt. Ltd. featuring curated Char Dham, helicopter, and Himalayan tour packages with direct WhatsApp inquiry routing.',
+                highlights: ['Curated package & itinerary discovery', 'Mobile-first fleet and destination showcases', 'Pre-filled WhatsApp quote & booking handoff'],
+                tags: ['Next.js', 'Travel Web', 'WhatsApp CRO', 'SEO'],
+                videoUrl: 'videos/11_trovenza_website_portfolio.mp4'
             }
         };
 
