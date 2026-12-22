@@ -6,7 +6,15 @@
     <title>Services — Websites, Mobile/Web Apps &amp; AI Automations | Hostbolt</title>
     <meta name="description" content="Hostbolt builds high-converting Next.js websites, iOS/Android mobile apps, custom ERPs, and WhatsApp AI automations in 7 to 14 days.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://hostbolt.in/services.html">
+    <link rel="canonical" href="https://hostbolt.in/services">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Services — Websites, Mobile/Web Apps &amp; AI Automations | Hostbolt">
+    <meta property="og:description" content="Hostbolt builds high-converting Next.js websites, iOS/Android mobile apps, custom ERPs, and WhatsApp AI automations in 7 to 14 days.">
+    <meta property="og:url" content="https://hostbolt.in/services">
+    <meta property="og:site_name" content="Hostbolt">
+    <meta property="og:image" content="https://hostbolt.in/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hostbolt.in/logo.png">
     <link rel="icon" type="image/png" href="favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +26,7 @@
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Hostbolt AI & Software Services",
-      "url": "https://hostbolt.in/services.html",
+      "url": "https://hostbolt.in/services",
       "itemListElement": [
         { "@type": "Service", "position": 1, "name": "WhatsApp AI Sales & Booking Agents", "provider": { "@type": "Organization", "name": "Hostbolt" } },
         { "@type": "Service", "position": 2, "name": "Lead-to-Invoice Workflow Automation", "provider": { "@type": "Organization", "name": "Hostbolt" } },
@@ -30,72 +38,72 @@
     }
     </script>
 </head>
-<body class="bg-white text-slate-900 antialiased selection:bg-[#0052FF] selection:text-white">
+<body class="bg-[#F5F5F0] text-slate-900 antialiased selection:bg-[#0052FF] selection:text-white">
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <header class="sticky top-0 z-40 bg-[#F5F5F0]/92 backdrop-blur-md border-b border-[#DFDFD5]">
         <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2.5">
+            <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                 <img src="logo-mark.png" alt="Hostbolt" class="h-7 w-7 object-contain" onerror="this.style.display='none'; document.getElementById('logo-mark').classList.remove('hidden');">
                 <span id="logo-mark" class="hidden w-7 h-7 rounded-md bg-[#0052FF] text-white flex items-center justify-center font-display font-extrabold text-sm">H</span>
                 <span class="font-display text-lg font-extrabold tracking-tight text-slate-900">Hostbolt<span class="text-[#0052FF]">.</span></span>
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium" aria-label="Primary Navigation">
-                <a href="work.html" class="nav-link">Work</a>
-                <a href="services.html" class="nav-link active">Services</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="journal.html" class="nav-link">Journal</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="/work" class="nav-link">Work</a>
+                <a href="/services" class="nav-link active">Services</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/journal" class="nav-link">Journal</a>
+                <a href="/contact" class="nav-link">Contact</a>
             </nav>
 
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                 <span class="hidden lg:inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold text-slate-500 tracking-wider">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     BOOKING Q1 2027
                 </span>
-                <a href="contact.html" class="inline-flex items-center gap-2 bg-[#0052FF] hover:bg-[#0040CC] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm">
+                <a href="/contact" class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#0052FF] hover:bg-[#0040CC] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all shadow-sm whitespace-nowrap shrink-0">
                     Start a project
-                    <span class="bg-white/20 rounded px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                    <span class="bg-white/20 rounded px-1 sm:px-1.5 py-0.5 text-[10px]">&#8599;</span>
                 </a>
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Toggle Menu">
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-[#DFDFD5] text-slate-700" aria-label="Toggle Menu" aria-expanded="false">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3 text-sm font-medium">
-            <a href="work.html" class="block text-slate-600">Work</a>
-            <a href="services.html" class="block text-[#0052FF] font-bold">Services</a>
-            <a href="about.html" class="block text-slate-600">About</a>
-            <a href="journal.html" class="block text-slate-600">Journal</a>
-            <a href="contact.html" class="block text-slate-600">Contact</a>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#DFDFD5] bg-[#FAFAF7] px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="/work" class="block text-slate-600">Work</a>
+            <a href="/services" class="block text-[#0052FF] font-bold">Services</a>
+            <a href="/about" class="block text-slate-600">About</a>
+            <a href="/journal" class="block text-slate-600">Journal</a>
+            <a href="/contact" class="block text-slate-600">Contact</a>
         </div>
     </header>
 
     <main>
         <!-- [01] Services Hero + 6-Row Directory -->
-        <section data-build-stage class="cursor-stage hero-ambient pt-14 pb-20 sm:pt-20 sm:pb-24 px-5 sm:px-6 border-b border-slate-200/80 overflow-hidden">
+        <section data-build-stage class="cursor-stage hero-ambient pt-14 pb-20 sm:pt-20 sm:pb-24 px-5 sm:px-6 border-b border-[#DFDFD5] overflow-hidden">
             <div class="max-w-6xl mx-auto">
                 <div class="max-w-3xl mb-14">
                     <div data-build-tag class="inline-block mb-5">
                         <span class="section-tag">[01] SERVICES</span>
                     </div>
-                    <h1 data-build-headline class="font-display text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-slate-900 leading-[1.03] mb-6">
-                        Websites, Apps &amp; AI that actually ship.
+                    <h1 data-build-headline class="font-display text-3xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-slate-900 leading-[1.03] mb-6">
+                        Websites, Apps &amp; AI Products built to scale.
                     </h1>
                     <p data-build-sub class="text-sm sm:text-base text-slate-500 font-medium leading-relaxed max-w-md">
-                        From fast Next.js websites and iOS/Android mobile apps to custom ERPs and 24/7 WhatsApp AI agents &mdash; engineered to grow revenue.
+                        From high-converting Next.js websites and 120 FPS iOS/Android mobile apps to custom ERPs and AI automation &mdash; 100% custom code in 2&ndash;6 weeks.
                     </p>
                 </div>
 
                 <!-- 6-Row Services List -->
-                <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
+                <div class="divide-y divide-slate-200 border-t border-b border-[#DFDFD5]">
                     <!-- 01 -->
-                    <a href="contact.html" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+                    <a href="/contact" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
                         <div class="lg:col-span-5 flex items-center gap-4">
                             <span class="font-mono-tech text-[11px] font-bold text-[#0052FF]">01</span>
-                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-[#DFDFD5] flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                             </span>
                             <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">WhatsApp AI Sales &amp; Booking Agents</h2>
@@ -105,15 +113,15 @@
                             <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">AGENT DESIGN &middot; WHATSAPP CLOUD &middot; GUARDRAILS &middot; CRM SYNC</p>
                         </div>
                         <div class="lg:col-span-2 lg:text-right">
-                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">7-DAY LAUNCH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">FROM &#8377;18,000 &middot; 7D</span>
                         </div>
                     </a>
 
                     <!-- 02 -->
-                    <a href="contact.html" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+                    <a href="/contact" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
                         <div class="lg:col-span-5 flex items-center gap-4">
                             <span class="font-mono-tech text-[11px] font-bold text-[#0052FF]">02</span>
-                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-[#DFDFD5] flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                             </span>
                             <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">Lead-to-Invoice Workflow Automation</h2>
@@ -123,15 +131,15 @@
                             <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">PROCESS MAPPING &middot; N8N / WEBHOOKS &middot; GST BILLING &middot; FOLLOW-UPS</p>
                         </div>
                         <div class="lg:col-span-2 lg:text-right">
-                            <span class="font-mono-tech text-[11px] font-bold text-[#0052FF] bg-blue-50 px-2.5 py-1 rounded">10-DAY LAUNCH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-[#0052FF] bg-blue-50 px-2.5 py-1 rounded">FROM &#8377;22,000 &middot; 10D</span>
                         </div>
                     </a>
 
                     <!-- 03 -->
-                    <a href="contact.html" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+                    <a href="/contact" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
                         <div class="lg:col-span-5 flex items-center gap-4">
                             <span class="font-mono-tech text-[11px] font-bold text-[#0052FF]">03</span>
-                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-[#DFDFD5] flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z"/></svg>
                             </span>
                             <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">iOS, Android &amp; Custom Web Apps (ERP / POS)</h2>
@@ -141,33 +149,33 @@
                             <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">REACT NATIVE &middot; NEXT.JS 15 &middot; SUPABASE &middot; THERMAL POS</p>
                         </div>
                         <div class="lg:col-span-2 lg:text-right">
-                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">14-DAY LAUNCH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">FROM &#8377;45,000</span>
                         </div>
                     </a>
 
                     <!-- 04 -->
-                    <a href="contact.html" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+                    <a href="/contact" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
                         <div class="lg:col-span-5 flex items-center gap-4">
                             <span class="font-mono-tech text-[11px] font-bold text-[#0052FF]">04</span>
-                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-[#DFDFD5] flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </span>
-                            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">Document &amp; Voucher Intelligence</h2>
+                            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">AI Codebase Audit (Cursor / Lovable / Bolt)</h2>
                         </div>
                         <div class="lg:col-span-5">
-                            <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mb-2">Extract, classify, and generate invoices, transport vouchers, and guest IDs with measurable accuracy.</p>
-                            <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">EXTRACTION &middot; AUTO-PDF &middot; VALIDATION &middot; HUMAN REVIEW</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mb-2">Built an MVP with AI tools and hit bugs, auth gaps, or deployment errors? We audit and give you a production fix plan in 48 hours.</p>
+                            <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">SECURITY &middot; ARCHITECTURE &middot; PERFORMANCE &middot; 48-HR TURNAROUND</p>
                         </div>
                         <div class="lg:col-span-2 lg:text-right">
-                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">10-DAY LAUNCH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">&#8377;999 FIXED</span>
                         </div>
                     </a>
 
                     <!-- 05 -->
-                    <a href="contact.html" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+                    <a href="/contact" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
                         <div class="lg:col-span-5 flex items-center gap-4">
                             <span class="font-mono-tech text-[11px] font-bold text-[#0052FF]">05</span>
-                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-[#DFDFD5] flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                             </span>
                             <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">Internal Team AI Copilots</h2>
@@ -177,25 +185,25 @@
                             <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">KNOWLEDGE BASE &middot; RETRIEVAL &middot; WHATSAPP / SLACK &middot; RBAC</p>
                         </div>
                         <div class="lg:col-span-2 lg:text-right">
-                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">14-DAY LAUNCH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">FROM &#8377;35,000</span>
                         </div>
                     </a>
 
                     <!-- 06 -->
-                    <a href="contact.html" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+                    <a href="/contact" data-build-item class="group py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
                         <div class="lg:col-span-5 flex items-center gap-4">
                             <span class="font-mono-tech text-[11px] font-bold text-[#0052FF]">06</span>
-                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-slate-100 border border-[#DFDFD5] flex items-center justify-center text-slate-700 shrink-0 group-hover:border-[#0052FF]/40 group-hover:text-[#0052FF] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
                             </span>
-                            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">High-Converting Websites &amp; SEO / GEO</h2>
+                            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#0052FF] transition-colors">High-Converting Websites &amp; 3D / SEO / GEO</h2>
                         </div>
                         <div class="lg:col-span-5">
-                            <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mb-2">Fast, editorial websites engineered with JSON-LD schema and llms.txt to rank on Google, ChatGPT, and Perplexity.</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mb-2">Fast Next.js &amp; 3D websites engineered with JSON-LD schema and llms.txt to rank on Google, ChatGPT, and Perplexity.</p>
                             <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-400">NEXT.JS &middot; 99 LIGHTHOUSE &middot; AEO / GEO &middot; WHATSAPP CRO</p>
                         </div>
                         <div class="lg:col-span-2 lg:text-right">
-                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">10-DAY LAUNCH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded">FROM &#8377;25,000</span>
                         </div>
                     </a>
                 </div>
@@ -203,7 +211,7 @@
         </section>
 
         <!-- [02] How We Work (4-Column 14-Day Timeline) -->
-        <section data-build-stage class="py-20 px-5 sm:px-6 border-b border-slate-200/80 bg-white overflow-hidden">
+        <section data-build-stage class="py-20 px-5 sm:px-6 border-b border-[#DFDFD5] bg-[#F5F5F0] overflow-hidden">
             <div class="max-w-6xl mx-auto">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div>
@@ -226,7 +234,7 @@
                         <h3 class="font-display text-lg font-extrabold text-slate-900 mb-2">Map</h3>
                         <p class="text-xs text-slate-500 font-medium leading-relaxed">We audit your workflow end-to-end and agree on the one metric that matters.</p>
                     </div>
-                    <div class="border-t border-slate-200 pt-5">
+                    <div class="border-t border-[#DFDFD5] pt-5">
                         <div class="flex items-center justify-between font-mono-tech text-[10px] font-bold mb-3">
                             <span class="text-[#0052FF]">02</span>
                             <span class="text-slate-400">DAY 4&ndash;8</span>
@@ -234,7 +242,7 @@
                         <h3 class="font-display text-lg font-extrabold text-slate-900 mb-2">Prototype</h3>
                         <p class="text-xs text-slate-500 font-medium leading-relaxed">A working system on your real data, demoed every other day so feedback lands early.</p>
                     </div>
-                    <div class="border-t border-slate-200 pt-5">
+                    <div class="border-t border-[#DFDFD5] pt-5">
                         <div class="flex items-center justify-between font-mono-tech text-[10px] font-bold mb-3">
                             <span class="text-[#0052FF]">03</span>
                             <span class="text-slate-400">DAY 9&ndash;14</span>
@@ -242,7 +250,7 @@
                         <h3 class="font-display text-lg font-extrabold text-slate-900 mb-2">Launch</h3>
                         <p class="text-xs text-slate-500 font-medium leading-relaxed">We run it alongside your team, verify results, then hand over 100% source code.</p>
                     </div>
-                    <div class="border-t border-slate-200 pt-5">
+                    <div class="border-t border-[#DFDFD5] pt-5">
                         <div class="flex items-center justify-between font-mono-tech text-[10px] font-bold mb-3">
                             <span class="text-[#0052FF]">04</span>
                             <span class="text-slate-400">ONGOING</span>
@@ -255,7 +263,7 @@
         </section>
 
         <!-- [03] Integrations (Left copy + Right 4x4 grid) -->
-        <section class="py-20 px-5 sm:px-6 border-b border-slate-200/80 bg-white">
+        <section class="py-20 px-5 sm:px-6 border-b border-[#DFDFD5] bg-[#F5F5F0]">
             <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-5">
                     <div class="section-tag mb-4">[03] INTEGRATIONS</div>
@@ -293,7 +301,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[#F8FAFC] pt-16 sm:pt-20 pb-8 px-5 sm:px-6 overflow-hidden">
+    <footer class="bg-[#EAEAE2] pt-16 sm:pt-20 pb-8 px-5 sm:px-6 overflow-hidden">
         <div class="max-w-6xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16">
                 <div class="lg:col-span-5">
@@ -303,7 +311,7 @@
                     <p class="text-sm text-slate-500 font-medium leading-relaxed max-w-sm mb-6">
                         Book a 15-minute call. We&rsquo;ll map your three biggest automation wins &mdash; free, with no obligation.
                     </p>
-                    <a href="contact.html" class="inline-flex items-center gap-3 bg-[#0052FF] hover:bg-[#0040CC] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm">
+                    <a href="/contact" class="inline-flex items-center gap-3 bg-[#0052FF] hover:bg-[#0040CC] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm">
                         Book a strategy call
                         <span class="bg-white/20 rounded px-1.5 py-0.5 text-[10px]">&#8599;</span>
                     </a>
@@ -313,17 +321,17 @@
                     <div>
                         <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Sitemap</p>
                         <ul class="space-y-2 font-medium text-slate-600">
-                            <li><a href="index.html" class="hover:text-[#0052FF]">Home</a></li>
-                            <li><a href="work.html" class="hover:text-[#0052FF]">Work</a></li>
-                            <li><a href="services.html" class="text-slate-900 font-bold">Services</a></li>
-                            <li><a href="about.html" class="hover:text-[#0052FF]">About</a></li>
-                            <li><a href="journal.html" class="hover:text-[#0052FF]">Journal</a></li>
+                            <li><a href="/" class="hover:text-[#0052FF]">Home</a></li>
+                            <li><a href="/work" class="hover:text-[#0052FF]">Work</a></li>
+                            <li><a href="/services" class="text-slate-900 font-bold">Services</a></li>
+                            <li><a href="/about" class="hover:text-[#0052FF]">About</a></li>
+                            <li><a href="/journal" class="hover:text-[#0052FF]">Journal</a></li>
                         </ul>
                     </div>
                     <div>
                         <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Company</p>
                         <ul class="space-y-2 font-medium text-slate-600">
-                            <li><a href="contact.html" class="hover:text-[#0052FF]">Contact</a></li>
+                            <li><a href="/contact" class="hover:text-[#0052FF]">Contact</a></li>
                             <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#0052FF]">hello@hostbolt.in</a></li>
                             <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#0052FF]">+91 75052 44271</a></li>
                         </ul>
@@ -340,10 +348,10 @@
             </div>
 
             <div class="pt-4 pb-8 text-center">
-                <p class="footer-wordmark text-[18vw] sm:text-[15vw] lg:text-[175px]">Hostbolt</p>
+                <p class="footer-wordmark text-[17vw] sm:text-[15vw] lg:text-[175px]">Hostbolt</p>
             </div>
 
-            <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[10px] text-slate-400 uppercase tracking-wider">
+            <div class="pt-6 border-t border-[#DFDFD5] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[10px] text-slate-400 uppercase tracking-wider">
                 <p>&copy; 2026 HOSTBOLT STUDIO. ALL RIGHTS RESERVED.</p>
                 <p>AI SYSTEMS FOR TEAMS THAT CUT MANUAL WORK</p>
             </div>

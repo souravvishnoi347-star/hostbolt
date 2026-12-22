@@ -1,12 +1,12 @@
 :root {
-    --bg-base: #FFFFFF;
-    --bg-surface: #F8FAFC;
-    --bg-card: #FFFFFF;
-    --border-subtle: #E2E8F0;
-    --border-strong: #CBD5E1;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #94A3B8;
+    --bg-base: #F5F5F0;
+    --bg-surface: #EAEAE2;
+    --bg-card: #FAFAF7;
+    --border-subtle: #DFDFD5;
+    --border-strong: #C9C9BC;
+    --text-primary: #141619;
+    --text-secondary: #4B525E;
+    --text-muted: #7B828E;
     --accent: #0052FF;
     --accent-hover: #0040CC;
     --accent-soft: rgba(0, 82, 255, 0.08);
@@ -20,6 +20,7 @@ html {
     scroll-behavior: smooth;
     background-color: var(--bg-base);
     color: var(--text-primary);
+    overflow-x: hidden;
 }
 
 body {
@@ -29,6 +30,7 @@ body {
     letter-spacing: -0.015em;
     overflow-x: hidden;
     margin: 0;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .font-display {
@@ -41,26 +43,26 @@ body {
 
 .hero-ambient {
     background:
-        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(0, 82, 255, 0.055) 0%, rgba(0, 82, 255, 0.015) 45%, transparent 75%),
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(0, 82, 255, 0.05) 0%, rgba(0, 82, 255, 0.012) 45%, transparent 75%),
         var(--bg-base);
 }
 
 .dot-grid-bg {
-    background-color: #F8FAFC;
-    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    background-color: #EEEEEA;
+    background-image: radial-gradient(rgba(20, 22, 25, 0.09) 1px, transparent 1px);
     background-size: 20px 20px;
 }
 
 .hb-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 1px 2px rgba(20, 22, 25, 0.03), 0 8px 24px rgba(20, 22, 25, 0.03);
     transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
 .hb-card:hover {
     border-color: var(--border-strong);
-    box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 14px 32px -12px rgba(20, 22, 25, 0.08);
 }
 
 .section-tag {
@@ -72,7 +74,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #64748B;
+    color: #5C6370;
 }
 
 .section-tag::before {
@@ -85,7 +87,8 @@ body {
 }
 
 /* Collaborative Cursor Overlay */
-.cursor-stage {
+.cursor-stage,
+[data-build-stage] {
     position: relative;
 }
 
@@ -118,10 +121,6 @@ body {
     color: #0F172A;
 }
 
-[data-build-stage] {
-    position: relative;
-}
-
 /* Wireframe Drag-to-Draw Box */
 .wireframe-overlay {
     position: absolute;
@@ -143,7 +142,7 @@ body {
     position: absolute;
     width: 7px;
     height: 7px;
-    background: #FFFFFF;
+    background: #FAFAF7;
     border: 1.5px solid #0052FF;
     border-radius: 1px;
 }
@@ -163,30 +162,14 @@ body {
     white-space: nowrap;
 }
 
-/* Inline typing caret */
-.typing-caret {
-    display: inline-block;
-    width: 2.5px;
-    height: 0.92em;
-    background-color: currentColor;
-    vertical-align: -0.08em;
-    margin-left: 1px;
-    animation: blinkCaret 0.7s step-end infinite;
-}
-
-@keyframes blinkCaret {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
 .nav-link {
-    color: #64748B;
+    color: #5C6370;
     transition: color 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: #0F172A;
+    color: #141619;
     font-weight: 600;
 }
 
@@ -195,7 +178,7 @@ body {
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 0.85;
-    background: linear-gradient(180deg, #0F172A 0%, #94A3B8 75%, rgba(248, 250, 252, 0.2) 100%);
+    background: linear-gradient(180deg, #141619 0%, #8A919E 75%, rgba(234, 234, 226, 0.15) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     user-select: none;
@@ -203,24 +186,109 @@ body {
 
 .skip-build-btn {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 16px;
+    bottom: 16px;
     z-index: 45;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(250, 250, 247, 0.95);
     backdrop-filter: blur(10px);
-    border: 1px solid #CBD5E1;
-    color: #0F172A;
+    border: 1px solid #C9C9BC;
+    color: #141619;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 600;
     padding: 8px 14px;
     border-radius: 8px;
     cursor: pointer;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 10px 25px rgba(20, 22, 25, 0.1);
     transition: opacity 0.25s ease, border-color 0.2s ease;
 }
 
 .skip-build-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
+}
+
+/* Mobile-first refinements */
+@media (max-width: 640px) {
+    .collab-badge {
+        font-size: 9px;
+        padding: 1px 5px;
+    }
+    #mobile-menu a {
+        padding: 8px 0;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+    }
+    button, a {
+        touch-action: manipulation;
+    }
+}
+
+/* Seamless Client Logo Marquee */
+.logo-marquee-wrap {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.logo-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 3.5rem;
+    animation: hostboltMarquee 26s linear infinite;
+    will-change: transform;
+}
+
+.logo-marquee-wrap:hover .logo-marquee-track {
+    animation-play-state: paused;
+}
+
+.client-logo-img {
+    height: 52px;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    opacity: 0.92;
+}
+
+.client-logo-img:hover {
+    transform: scale(1.06);
+    opacity: 1;
+}
+
+.client-logo-blend {
+    mix-blend-mode: multiply;
+}
+
+@media (min-width: 640px) {
+    .logo-marquee-track {
+        gap: 4.5rem;
+    }
+    .client-logo-img {
+        height: 60px;
+        max-width: 200px;
+    }
+}
+
+@keyframes hostboltMarquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .logo-marquee-track {
+        animation: none;
+    }
 }

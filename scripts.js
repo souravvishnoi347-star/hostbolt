@@ -2,8 +2,21 @@
 
 function toggleMobileMenu() {
     const drawer = document.getElementById('mobile-menu');
-    if (drawer) drawer.classList.toggle('hidden');
+    const btn = document.querySelector('button[aria-label="Toggle Menu"]');
+    if (!drawer) return;
+    const isHidden = drawer.classList.toggle('hidden');
+    if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
 }
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const drawer = document.getElementById('mobile-menu');
+    if (drawer && !drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        const btn = document.querySelector('button[aria-label="Toggle Menu"]');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+});
 
 class WholePageCursorBuilder {
     constructor() {
@@ -99,21 +112,46 @@ class WholePageCursorBuilder {
         stage.querySelectorAll('.collab-cursor').forEach(c => c.remove());
     }
 
-    // Smoothly reveal text with an I-beam cursor gliding across the words (not a clunky blinking typewriter)
+    // Smoothly reveal text with an I-beam cursor gliding across the words while preserving HTML tags (<br>, <span>)
     glideType(stage, el, cursor, persona, durationMs) {
         if (!el || this.skipped) return;
         const finalHTML = el.dataset.finalHtml || el.innerHTML;
-        const tmp = document.createElement('div');
-        tmp.innerHTML = finalHTML;
-        const plain = (tmp.textContent || '').trim();
+        const plain = (el.textContent || '').trim();
         if (!plain) {
             el.style.visibility = 'visible';
             return;
         }
 
         this.setCursorMode(cursor, persona, 'ibeam');
+        el.innerHTML = finalHTML;
+
+        // Wrap characters in text nodes so colors and <br> line breaks stay intact with zero layout shift
+        const spans = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.trim().length > 0) {
+                textNodes.push(node);
+            }
+        }
+        textNodes.forEach(tNode => {
+            const frag = document.createDocumentFragment();
+            for (const ch of tNode.nodeValue) {
+                const s = document.createElement('span');
+                s.textContent = ch;
+                s.style.opacity = '0';
+                frag.appendChild(s);
+                spans.push(s);
+            }
+            tNode.parentNode.replaceChild(frag, tNode);
+        });
+
         el.style.visibility = 'visible';
+        if (!spans.length) return;
+
         const start = performance.now();
+        let revealed = 0;
 
         const step = (now) => {
             if (this.skipped) {
@@ -121,18 +159,17 @@ class WholePageCursorBuilder {
                 return;
             }
             const t = Math.min(1, (now - start) / durationMs);
-            const count = Math.max(1, Math.floor(t * plain.length));
-            const escaped = plain.slice(0, count)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-            el.innerHTML = `${escaped}<span class="caret-probe" style="display:inline-block;width:1px;height:1em;"></span>`;
+            const target = Math.max(1, Math.floor(t * spans.length));
+            while (revealed < target) {
+                spans[revealed].style.opacity = '1';
+                revealed++;
+            }
 
-            const probe = el.querySelector('.caret-probe');
-            if (probe) {
+            const activeSpan = spans[Math.min(revealed - 1, spans.length - 1)];
+            if (activeSpan) {
                 const sr = stage.getBoundingClientRect();
-                const pr = probe.getBoundingClientRect();
-                this.moveTo(cursor, pr.left - sr.left - 3, pr.top - sr.top, 0);
+                const pr = activeSpan.getBoundingClientRect();
+                this.moveTo(cursor, pr.right - sr.left - 2, pr.top - sr.top, 0);
             }
 
             if (t < 1) {
@@ -213,10 +250,13 @@ class WholePageCursorBuilder {
         const team = this.personas[this.stageIndex % this.personas.length];
         this.stageIndex++;
 
-        const c0 = this.createCursor(team[0], 'ibeam');
-        const c1 = this.createCursor(team[1], 'ibeam');
-        const c2 = this.createCursor(team[2], 'cross');
-        stage.append(c0, c1, c2);
+        const cursors = [];
+        const spawnCursor = (persona, mode) => {
+            const c = this.createCursor(persona, mode);
+            stage.appendChild(c);
+            cursors.push(c);
+            return c;
+        };
 
         const tag = stage.querySelector('[data-build-tag]');
         const headline = stage.querySelector('[data-build-headline]');
@@ -224,18 +264,25 @@ class WholePageCursorBuilder {
         const cards = [...stage.querySelectorAll('[data-build-card]')];
         const items = [...stage.querySelectorAll('[data-build-item]')];
 
-        // Concurrent choreography (~1.8s per section, crisp and satisfying)
-        if (tag) this.glideType(stage, tag, c0, team[0], 450);
-        if (headline) setTimeout(() => this.glideType(stage, headline, c1, team[1], 950), 80);
-        if (sub) setTimeout(() => this.glideType(stage, sub, c0, team[0], 850), 500);
+        // Concurrent choreography with dedicated cursors so animations never collide
+        if (tag) this.glideType(stage, tag, spawnCursor(team[0], 'ibeam'), team[0], 450);
+        if (headline) {
+            const hc = spawnCursor(team[1], 'ibeam');
+            setTimeout(() => this.glideType(stage, headline, hc, team[1], 950), 80);
+        }
+        if (sub) {
+            const sc = spawnCursor(team[0], 'ibeam');
+            setTimeout(() => this.glideType(stage, sub, sc, team[0], 850), 500);
+        }
 
         if (cards[0]) {
-            setTimeout(() => this.dragBox(stage, cards[0], c2, team[2], 850), 220);
+            const cc0 = spawnCursor(team[2], 'cross');
+            setTimeout(() => this.dragBox(stage, cards[0], cc0, team[2], 850), 220);
         }
         cards.slice(1).forEach((card, idx) => {
+            const p = idx % 2 === 0 ? team[2] : team[0];
+            const cur = spawnCursor(p, 'cross');
             setTimeout(() => {
-                const p = idx % 2 === 0 ? team[2] : team[0];
-                const cur = idx % 2 === 0 ? c2 : c0;
                 this.dragBox(stage, card, cur, p, 700);
             }, 650 + idx * 200);
         });
@@ -250,11 +297,12 @@ class WholePageCursorBuilder {
         // Cleanly fade out section cursors after build completes
         const totalWait = cards.length > 1 ? 1900 + cards.length * 140 : 1750;
         setTimeout(() => {
-            [c0, c1, c2].forEach(c => {
+            cursors.forEach(c => {
                 c.style.opacity = '0';
                 setTimeout(() => c.remove(), 250);
             });
-            if (stage === this.allStages[0]) {
+            const allBuilt = this.allStages.every(s => s.dataset.built === '1');
+            if (allBuilt) {
                 const skipBtn = document.getElementById('skip-build-btn');
                 if (skipBtn) {
                     skipBtn.style.opacity = '0';
