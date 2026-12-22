@@ -24,7 +24,7 @@ class WholePageCursorBuilder {
         this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.personas = [
             [
-                { role: 'Research', color: '#0052FF', darkText: false },
+                { role: 'Research', color: '#4F46E5', darkText: false },
                 { role: 'Ops', color: '#22C55E', darkText: false },
                 { role: 'Agent 01', color: '#F97316', darkText: false }
             ],
@@ -35,7 +35,7 @@ class WholePageCursorBuilder {
             ],
             [
                 { role: 'Writer', color: '#22C55E', darkText: false },
-                { role: 'Dev', color: '#0052FF', darkText: false },
+                { role: 'Dev', color: '#4F46E5', darkText: false },
                 { role: 'Ops', color: '#EC4899', darkText: false }
             ]
         ];
