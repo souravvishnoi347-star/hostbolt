@@ -93,8 +93,7 @@
 
                     <!-- Filter Bar -->
                     <div class="flex flex-wrap gap-2">
-                        <button data-filter="all" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All (14)</button>
-                        <button data-filter="ai" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">AI &amp; WhatsApp</button>
+                        <button data-filter="all" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All (11)</button>
                         <button data-filter="software" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Software &amp; ERP</button>
                         <button data-filter="websites" class="work-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Websites</button>
                     </div>
@@ -102,66 +101,6 @@
 
                 <!-- 2-Column Case Study Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                    <!-- 1: Propnexa -->
-                    <article data-build-card tabindex="0" role="button" onclick="openProjectModal('propnexa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('propnexa');}" data-category="ai software" class="work-item group cursor-pointer">
-                        <div class="relative rounded-2xl bg-[#EEEEEA] border border-[#DFDFD5] aspect-[16/10] mb-4 overflow-hidden p-6 flex flex-col justify-between group-hover:border-[#4F46E5]/40 transition-colors">
-                            <span class="self-start px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">
-                                8,500+ LEADS / MONTH
-                            </span>
-                            <div class="my-auto space-y-2.5 max-w-md">
-                                <div class="bg-white border border-[#DFDFD5] rounded-xl px-4 py-2.5 text-xs text-slate-700 shadow-sm">
-                                    &ldquo;Can I schedule a Sunday visit for Unit 402 with floor plans?&rdquo;
-                                </div>
-                                <div class="bg-[#4F46E5] text-white rounded-xl px-4 py-2.5 text-xs shadow-sm ml-8">
-                                    &ldquo;Booked for 11:00 AM Sunday. Floor plan PDF sent on WhatsApp.&rdquo;
-                                </div>
-                            </div>
-                            <span class="font-mono-tech text-[10px] text-slate-400">NEXT.JS 15 &middot; OPENAI &middot; WHATSAPP CLOUD API</span>
-                        </div>
-                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                            PROPNEXA &nbsp;/&nbsp; <span class="text-[#4F46E5]">REAL ESTATE AI</span>
-                        </p>
-                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#4F46E5] transition-colors">
-                            An AI sales agent that qualifies 8,500+ buyers a month
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
-                            Answers buyer inquiries 24/7 on WhatsApp, shares property videos and floor plans automatically, and books qualified site visits.
-                        </p>
-                    </article>
-
-                    <!-- 2: Closebot -->
-                    <article data-build-card tabindex="0" role="button" onclick="openProjectModal('closebot')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('closebot');}" data-category="ai software" class="work-item group cursor-pointer">
-                        <div class="relative rounded-2xl bg-[#EEEEEA] border border-[#DFDFD5] aspect-[16/10] mb-4 overflow-hidden p-6 flex flex-col justify-between group-hover:border-[#4F46E5]/40 transition-colors">
-                            <span class="self-start px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">
-                                4.5X PIPELINE RESPONSE
-                            </span>
-                            <div class="my-auto grid grid-cols-3 gap-2.5 items-center text-center">
-                                <div class="bg-white border border-[#DFDFD5] rounded-xl p-3 shadow-sm">
-                                    <p class="font-mono-tech text-[9px] text-[#4F46E5] font-bold mb-0.5">TRIGGER</p>
-                                    <p class="text-[11px] font-bold text-slate-800">WhatsApp</p>
-                                </div>
-                                <div class="bg-white border border-[#4F46E5] rounded-xl p-3 shadow-sm">
-                                    <p class="font-mono-tech text-[9px] text-emerald-600 font-bold mb-0.5">ROUTER</p>
-                                    <p class="text-[11px] font-bold text-slate-800">AI Qualify</p>
-                                </div>
-                                <div class="bg-white border border-[#DFDFD5] rounded-xl p-3 shadow-sm">
-                                    <p class="font-mono-tech text-[9px] text-slate-400 font-bold mb-0.5">ACTION</p>
-                                    <p class="text-[11px] font-bold text-slate-800">CRM + Book</p>
-                                </div>
-                            </div>
-                            <span class="font-mono-tech text-[10px] text-slate-400">REACT &middot; NODE.JS &middot; META CLOUD API</span>
-                        </div>
-                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                            CLOSEBOT &nbsp;/&nbsp; <span class="text-[#4F46E5]">WHATSAPP CRM SAAS</span>
-                        </p>
-                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#4F46E5] transition-colors">
-                            Visual WhatsApp CRM &amp; automated follow-up builder
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
-                            Drag-and-drop flow builder for automated WhatsApp follow-ups, lead stage routing, and multi-rep team inbox management.
-                        </p>
-                    </article>
-
                     <!-- 3: Trilok Travel ERP -->
                     <article data-build-card tabindex="0" role="button" onclick="openProjectModal('trilok-erp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('trilok-erp');}" data-category="software" class="work-item group cursor-pointer">
                         <div class="relative rounded-2xl bg-[#EEEEEA] border border-[#DFDFD5] aspect-[16/10] mb-4 overflow-hidden group-hover:border-[#4F46E5]/40 transition-colors">
@@ -275,32 +214,6 @@
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
                             Structured itineraries and seasonal landing pages with pre-filled WhatsApp quote triggers.
-                        </p>
-                    </article>
-
-                    <!-- 9: Hostbolt Studio Platform -->
-                    <article data-build-item tabindex="0" role="button" onclick="openProjectModal('hostbolt-studio')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('hostbolt-studio');}" data-category="ai software websites" class="work-item group cursor-pointer">
-                        <div class="relative rounded-2xl bg-[#EEEEEA] border border-[#DFDFD5] aspect-[16/10] mb-4 overflow-hidden p-6 flex flex-col justify-between group-hover:border-[#4F46E5]/40 transition-colors">
-                            <span class="self-start px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">
-                                9+ SHIPPED DEPLOYMENTS
-                            </span>
-                            <div class="my-auto bg-white border border-[#DFDFD5] rounded-xl p-4 shadow-sm flex items-center justify-between">
-                                <div>
-                                    <p class="text-xs font-bold text-slate-900">Hostbolt Core Stack</p>
-                                    <p class="text-[11px] text-slate-400">Auth &middot; GST Billing &middot; WhatsApp Webhooks</p>
-                                </div>
-                                <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-600 font-mono-tech text-[10px] font-bold">ACTIVE</span>
-                            </div>
-                            <span class="font-mono-tech text-[10px] text-slate-400">NEXT.JS &middot; SUPABASE &middot; AI STACK</span>
-                        </div>
-                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                            HOSTBOLT &nbsp;/&nbsp; <span class="text-[#4F46E5]">STUDIO PLATFORM</span>
-                        </p>
-                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#4F46E5] transition-colors">
-                            Modular engineering stack for 14-day launches
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
-                            Pre-tested auth, GST billing, and AI webhook modules that let us ship production client builds in days.
                         </p>
                     </article>
 
@@ -529,22 +442,6 @@
 
     <script>
         const WORK_PROJECTS = {
-            'propnexa': {
-                badge: 'AI & WhatsApp · Real Estate',
-                title: 'Propnexa — AI Real Estate Sales & WhatsApp Agent',
-                metric: '8,500+ Qualified Leads / Month',
-                summary: 'An autonomous WhatsApp sales agent that answers buyer inquiries 24/7, shares floor plans & property walkthrough videos, and books qualified site visits directly into the sales team CRM.',
-                highlights: ['8,500+ qualified buyer conversations monthly', 'Instant property matching by budget & BHK', 'Auto-syncs lead transcripts & site visits to CRM'],
-                tags: ['Next.js 15', 'OpenAI API', 'WhatsApp Cloud API', 'Supabase']
-            },
-            'closebot': {
-                badge: 'SaaS · Visual Automation',
-                title: 'Closebot — WhatsApp CRM & Automation Flow Builder',
-                metric: '4.5x Faster Pipeline Response',
-                summary: 'A visual drag-and-drop workflow builder enabling agencies and sales teams to design multi-step WhatsApp follow-ups, lead routing rules, and shared team inboxes.',
-                highlights: ['4.5x faster pipeline response time', 'Node-based flow editor with conditional AI branching', 'Real-time Meta Cloud API webhook orchestration'],
-                tags: ['React', 'Node.js', 'Meta Cloud API', 'Supabase Realtime']
-            },
             'trilok-erp': {
                 badge: 'Custom Software · Travel ERP',
                 title: 'Travel ERP & CRM (Trilok Group)',
@@ -600,14 +497,6 @@
                 tags: ['Hospitality', 'Local SEO', 'Direct Booking', 'Responsive Web'],
                 liveUrl: 'https://hotelsatyamswagat.in',
                 videoUrl: 'videos/03_hotel_website_1_portfolio.mp4'
-            },
-            'hostbolt-studio': {
-                badge: 'Agency Stack · Internal Platform',
-                title: 'Hostbolt Studio Platform',
-                metric: '13+ Production Shipments',
-                summary: 'Our reusable engineering foundation combining Next.js, Supabase, and AI agent templates to ship production client systems in days.',
-                highlights: ['Pre-tested auth, GST billing & WhatsApp modules', 'Powers 13+ real-world client deployments', 'Full source code & Loom handover'],
-                tags: ['Next.js', 'Tailwind', 'AI Automations', 'Supabase']
             },
             'hotel-aadvik': {
                 badge: 'Website · Hospitality',
