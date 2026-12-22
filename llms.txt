@@ -8,16 +8,18 @@
 - **Internal Team AI Assistant (14-Day Delivery)**: Private company knowledge agent over SOPs, PDFs, and live databases.
 - **Custom ERPs, POS & Websites**: Travel ERPs, QR hotel check-in & GST billing POS, and Next.js websites with technical SEO, AEO, and GEO.
 
-## Shipped Production Case Studies (9 Projects)
-- **Propnexa**: AI Real Estate Sales & WhatsApp Agent (8,500+ qualified leads/month).
-- **Closebot**: WhatsApp CRM & Automation Flow Builder (4.5x faster pipeline response).
+## Shipped Production Case Studies (11 Projects)
+- **Lines & Thoughts Studio** (https://linesandthoughts.in): Architectural & luxury interior portfolio (99 Lighthouse).
+- **Trovenza** (https://trovenza.com): Travel & tour booking portal for Himalayan & Char Dham packages.
+- **Trilok Group Tour Portal** (https://trilokigroup.in): Tour package discovery & direct WhatsApp quote portal.
+- **Hotel Satyam Swagat** (https://hotelsatyamswagat.in): Commission-free direct hotel & banquet booking portal.
+- **Hotel Aadvik Inn** (https://hotelaadvikinn.com): Boutique hotel showcase & direct room reservations.
+- **Rajaji Tiger Reserve Safari** (https://rajajitigerreservesafari.com): Safari zone discovery & jeep booking portal.
+- **Jungle Safari Haridwar** (https://junglesafariharidwar.com): Haridwar jungle safari & stay package portal.
+- **Haridwar Jungle Safari** (https://haridwarjunglesafari.com): Interactive wildlife tour & resort booking web.
 - **Travel ERP & CRM (Trilok Group)**: 100% automated GST invoicing, transport vouchers, and vendor ledgers.
 - **QR Hotel Check-In & GST Billing**: 30-second contactless QR onboarding with thermal KOT/GST billing.
 - **Apparel & Salon Showroom Suite**: Retail POS, inventory, staff commission, and WhatsApp digital receipts.
-- **Lines & Thoughts Studio** (https://linesandthoughts.in): Architectural & luxury interior portfolio (99 Lighthouse).
-- **Trilok Group Tour Portal**: Tour package discovery & direct WhatsApp quote portal.
-- **Hotel Satyam Swagat** (https://hotelsatyamswagat.in): Commission-free direct hotel & banquet booking portal.
-- **Hostbolt Studio Platform**: Modular Next.js + Supabase + AI engineering stack.
 
 ## Contact
 - Website: https://hostbolt.in/
