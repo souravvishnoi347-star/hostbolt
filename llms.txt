@@ -7,6 +7,7 @@
 - **Lead-to-Invoice Automation Pipeline (10-Day Delivery)**: Meta Ads & web forms connected to WhatsApp, CRM routing, and one-click GST invoicing.
 - **Internal Team AI Assistant (14-Day Delivery)**: Private company knowledge agent over SOPs, PDFs, and live databases.
 - **Custom ERPs, POS & Websites**: Travel ERPs, QR hotel check-in & GST billing POS, and Next.js websites with technical SEO, AEO, and GEO.
+- **Dashboard & Portal Template Store** (https://hostbolt.in/store): Production-ready React, Next.js & Tailwind CSS dashboard kits, ERP/POS templates, and booking portals with full source code.
 
 ## Shipped Production Case Studies (11 Projects)
 - **Lines & Thoughts Studio** (https://linesandthoughts.in): Architectural & luxury interior portfolio (99 Lighthouse).

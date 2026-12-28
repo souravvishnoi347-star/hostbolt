@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store — Dashboard Templates &amp; UI Kits | Hostbolt</title>
+    <meta name="description" content="Production-ready React, Next.js &amp; Tailwind CSS dashboard templates, ERP/POS kits, and high-converting booking portals by Hostbolt. 100% source code.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hostbolt.in/store">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Store — Dashboard Templates &amp; UI Kits | Hostbolt">
+    <meta property="og:description" content="Production-ready React, Next.js &amp; Tailwind CSS dashboard templates, ERP/POS kits, and booking portals with full source code.">
+    <meta property="og:url" content="https://hostbolt.in/store">
+    <meta property="og:site_name" content="Hostbolt">
+    <meta property="og:image" content="https://hostbolt.in/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hostbolt.in/og-image.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Hostbolt Template Store — Dashboards & UI Kits",
+      "url": "https://hostbolt.in/store",
+      "description": "Production-ready Next.js, React, and Tailwind CSS dashboard templates, POS suites, and booking portals."
+    }
+    </script>
+</head>
+<body class="bg-[#F5F5F0] text-slate-900 antialiased selection:bg-[#4F46E5] selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#F5F5F0]/92 backdrop-blur-md border-b border-[#DFDFD5]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <img src="logo-mark.png" alt="Hostbolt" class="h-7 w-7 object-contain" onerror="this.style.display='none'; document.getElementById('logo-mark').classList.remove('hidden');">
+                <span id="logo-mark" class="hidden w-7 h-7 rounded-md bg-[#4F46E5] text-white flex items-center justify-center font-display font-extrabold text-sm">H</span>
+                <span class="font-display text-lg font-extrabold tracking-tight text-slate-900">Hostbolt<span class="text-[#4F46E5]">.</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium" aria-label="Primary Navigation">
+                <a href="/work" class="nav-link">Work</a>
+                <a href="/store" class="nav-link active">Store</a>
+                <a href="/services" class="nav-link">Services</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/journal" class="nav-link">Journal</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <span class="hidden lg:inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold text-slate-500 tracking-wider">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    INSTANT SOURCE ACCESS
+                </span>
+                <a href="/contact" class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all shadow-sm whitespace-nowrap shrink-0">
+                    Start a project
+                    <span class="bg-white/20 rounded px-1 sm:px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-[#DFDFD5] text-slate-700" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#DFDFD5] bg-[#FAFAF7] px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="/work" class="block text-slate-600">Work</a>
+            <a href="/store" class="block text-[#4F46E5] font-bold">Store</a>
+            <a href="/services" class="block text-slate-600">Services</a>
+            <a href="/about" class="block text-slate-600">About</a>
+            <a href="/journal" class="block text-slate-600">Journal</a>
+            <a href="/contact" class="block text-slate-600">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- [01] Store Hero + Filter + Product Grid -->
+        <section data-build-stage class="cursor-stage hero-ambient pt-14 pb-20 sm:pt-20 sm:pb-24 px-5 sm:px-6 border-b border-[#DFDFD5] overflow-hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+                    <div class="max-w-2xl">
+                        <div data-build-tag class="inline-block mb-5">
+                            <span class="section-tag">[01] TEMPLATE STORE</span>
+                        </div>
+                        <h1 data-build-headline class="font-display text-3xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-slate-900 leading-[1.03] mb-5">
+                            Production dashboards.<br>Ready to <span class="text-[#4F46E5]">ship today.</span>
+                        </h1>
+                        <p data-build-sub class="text-sm sm:text-base text-slate-500 font-medium leading-relaxed max-w-lg">
+                            Battle-tested Next.js, React &amp; Tailwind CSS dashboard templates, POS suites, and booking portals extracted from real client builds. 100% source code.
+                        </p>
+                    </div>
+
+                    <!-- Currency Toggle + Search -->
+                    <div class="flex flex-col sm:flex-row gap-3 lg:items-center">
+                        <div class="inline-flex rounded-lg border border-[#DFDFD5] bg-white p-1 self-start">
+                            <button type="button" data-currency="INR" class="currency-btn px-3 py-1.5 rounded-md bg-[#4F46E5] text-white font-mono-tech text-[11px] font-bold cursor-pointer">INR &#8377;</button>
+                            <button type="button" data-currency="USD" class="currency-btn px-3 py-1.5 rounded-md text-slate-600 font-mono-tech text-[11px] font-bold cursor-pointer">USD $</button>
+                        </div>
+                        <input id="store-search" type="search" placeholder="Search dashboards, POS, CRM..." aria-label="Search templates" class="px-3.5 py-2 rounded-lg bg-white border border-[#DFDFD5] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#4F46E5] w-full sm:w-56">
+                    </div>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-[#DFDFD5]">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-filter="all" class="store-filter-btn px-3.5 py-2 rounded-lg border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All (6)</button>
+                        <button type="button" data-filter="dashboards" class="store-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Dashboards &amp; CRM</button>
+                        <button type="button" data-filter="pos" class="store-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">POS &amp; Billing</button>
+                        <button type="button" data-filter="portals" class="store-filter-btn px-3.5 py-2 rounded-lg border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Booking Portals</button>
+                    </div>
+                    <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        COMMERCIAL LICENSE &middot; LIFETIME UPDATES &middot; FULL REPO
+                    </p>
+                </div>
+
+                <!-- 2-Column Template Store Grid -->
+                <div id="store-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <!-- Template 1: Travel ERP & CRM Dashboard -->
+                    <article data-build-card data-category="dashboards" data-search="travel erp crm dashboard gst invoice supabase nextjs" class="store-item hb-card rounded-2xl overflow-hidden bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="relative bg-[#EEEEEA] border-b border-[#DFDFD5] aspect-[16/10] overflow-hidden">
+                                <video src="videos/09_travel_crm_portfolio.mp4" poster="videos/09_travel_crm_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">DASHBOARD &middot; ERP</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded bg-[#09090B] text-white font-mono-tech text-[11px] font-bold price-tag" data-inr="&#8377;4,999" data-usd="$59">&#8377;4,999</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1.5">NEXT.JS 15 &middot; SUPABASE &middot; PDF ENGINE</p>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Travel ERP &amp; CRM Dashboard Kit</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-4">Complete multi-page B2B/B2C tour operator dashboard with automated GST PDF invoicing, transport vouchers, and vendor ledgers.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 border-t border-[#DFDFD5] flex items-center justify-between gap-3">
+                            <button type="button" onclick="openTemplateModal('travel-erp-kit')" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors cursor-pointer">Preview &amp; Buy &#8599;</button>
+                            <button type="button" onclick="openTemplateModal('travel-erp-kit')" class="py-2.5 px-3.5 rounded-lg border border-[#DFDFD5] bg-[#FAFAF7] hover:bg-white text-xs font-bold text-slate-700 cursor-pointer">Specs</button>
+                        </div>
+                    </article>
+
+                    <!-- Template 2: QR Hotel Check-In & POS Dashboard -->
+                    <article data-build-card data-category="dashboards pos" data-search="hotel qr check in front desk pos gst kot react dashboard" class="store-item hb-card rounded-2xl overflow-hidden bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="relative bg-[#EEEEEA] border-b border-[#DFDFD5] aspect-[16/10] overflow-hidden">
+                                <video src="videos/02_hotel_crm_portfolio.mp4" poster="videos/02_hotel_crm_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">HOSPITALITY POS</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded bg-[#09090B] text-white font-mono-tech text-[11px] font-bold price-tag" data-inr="&#8377;3,999" data-usd="$49">&#8377;3,999</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1.5">REACT &middot; THERMAL PRINT &middot; GST BILLING</p>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Hotel Front-Desk &amp; QR Check-In Suite</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-4">Contactless QR guest registration, room occupancy board, housekeeping tracker, and Bluetooth KOT / A4 GST invoice printing.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 border-t border-[#DFDFD5] flex items-center justify-between gap-3">
+                            <button type="button" onclick="openTemplateModal('hotel-pos-kit')" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors cursor-pointer">Preview &amp; Buy &#8599;</button>
+                            <button type="button" onclick="openTemplateModal('hotel-pos-kit')" class="py-2.5 px-3.5 rounded-lg border border-[#DFDFD5] bg-[#FAFAF7] hover:bg-white text-xs font-bold text-slate-700 cursor-pointer">Specs</button>
+                        </div>
+                    </article>
+
+                    <!-- Template 3: Retail & Salon Showroom POS -->
+                    <article data-build-item data-category="pos dashboards" data-search="retail pos salon showroom billing inventory commission dashboard" class="store-item hb-card rounded-2xl overflow-hidden bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="relative bg-[#EEEEEA] border-b border-[#DFDFD5] aspect-[16/10] overflow-hidden">
+                                <video src="videos/06_retail_pos_portfolio.mp4" poster="videos/06_retail_pos_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">RETAIL POS + CRM</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded bg-[#09090B] text-white font-mono-tech text-[11px] font-bold price-tag" data-inr="&#8377;3,499" data-usd="$45">&#8377;3,499</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1.5">NEXT.JS &middot; TAILWIND &middot; WHATSAPP API</p>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Showroom POS &amp; Commission Dashboard</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-4">Fast barcode/SKU checkout, inventory alerts, automated staff commission reports, and WhatsApp digital customer receipts.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 border-t border-[#DFDFD5] flex items-center justify-between gap-3">
+                            <button type="button" onclick="openTemplateModal('showroom-pos-kit')" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors cursor-pointer">Preview &amp; Buy &#8599;</button>
+                            <button type="button" onclick="openTemplateModal('showroom-pos-kit')" class="py-2.5 px-3.5 rounded-lg border border-[#DFDFD5] bg-[#FAFAF7] hover:bg-white text-xs font-bold text-slate-700 cursor-pointer">Specs</button>
+                        </div>
+                    </article>
+
+                    <!-- Template 4: Hospitality & Direct Hotel Booking UI Kit -->
+                    <article data-build-item data-category="portals" data-search="hotel booking portal hospitality website direct reservation" class="store-item hb-card rounded-2xl overflow-hidden bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="relative bg-[#EEEEEA] border-b border-[#DFDFD5] aspect-[16/10] overflow-hidden">
+                                <video src="videos/03_hotel_website_1_portfolio.mp4" poster="videos/03_hotel_website_1_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">BOOKING PORTAL</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded bg-[#09090B] text-white font-mono-tech text-[11px] font-bold price-tag" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1.5">NEXT.JS &middot; LOCAL SEO &middot; WHATSAPP CRO</p>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Hotel &amp; Banquet Direct Booking Kit</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-4">Commission-free hotel &amp; resort template with room galleries, tariff cards, event inquiry flows, and WhatsApp booking handoff.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 border-t border-[#DFDFD5] flex items-center justify-between gap-3">
+                            <button type="button" onclick="openTemplateModal('hotel-booking-kit')" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors cursor-pointer">Preview &amp; Buy &#8599;</button>
+                            <button type="button" onclick="openTemplateModal('hotel-booking-kit')" class="py-2.5 px-3.5 rounded-lg border border-[#DFDFD5] bg-[#FAFAF7] hover:bg-white text-xs font-bold text-slate-700 cursor-pointer">Specs</button>
+                        </div>
+                    </article>
+
+                    <!-- Template 5: Travel & Safari Package Portal -->
+                    <article data-build-item data-category="portals" data-search="travel tour safari expedition package booking portal template" class="store-item hb-card rounded-2xl overflow-hidden bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="relative bg-[#EEEEEA] border-b border-[#DFDFD5] aspect-[16/10] overflow-hidden">
+                                <video src="videos/11_trovenza_website_portfolio.mp4" poster="videos/11_trovenza_website_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">TRAVEL &amp; TOURS</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded bg-[#09090B] text-white font-mono-tech text-[11px] font-bold price-tag" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1.5">NEXT.JS &middot; TAILWIND &middot; CONVERSION UX</p>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Expedition &amp; Tour Package Portal Kit</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-4">Curated tour discovery template with structured itineraries, fleet showcases, and pre-filled WhatsApp quote triggers.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 border-t border-[#DFDFD5] flex items-center justify-between gap-3">
+                            <button type="button" onclick="openTemplateModal('travel-portal-kit')" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors cursor-pointer">Preview &amp; Buy &#8599;</button>
+                            <button type="button" onclick="openTemplateModal('travel-portal-kit')" class="py-2.5 px-3.5 rounded-lg border border-[#DFDFD5] bg-[#FAFAF7] hover:bg-white text-xs font-bold text-slate-700 cursor-pointer">Specs</button>
+                        </div>
+                    </article>
+
+                    <!-- Template 6: Architectural & Studio Portfolio UI Kit -->
+                    <article data-build-item data-category="portals" data-search="architecture studio portfolio agency minimal 99 lighthouse" class="store-item hb-card rounded-2xl overflow-hidden bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="relative bg-[#EEEEEA] border-b border-[#DFDFD5] aspect-[16/10] overflow-hidden">
+                                <video src="videos/01_lines_and_thoughts_portfolio.mp4" poster="videos/01_lines_and_thoughts_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 border border-[#DFDFD5] font-mono-tech text-[10px] font-bold text-[#4F46E5]">99 LIGHTHOUSE</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded bg-[#09090B] text-white font-mono-tech text-[11px] font-bold price-tag" data-inr="&#8377;1,999" data-usd="$25">&#8377;1,999</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1.5">NEXT.JS &middot; MOTION &middot; TECHNICAL SEO</p>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Luxury Studio &amp; Agency Portfolio Kit</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed mb-4">Editorial visual grid built for architects, interior designers, and creative agencies with sub-second loads and lead capture.</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 border-t border-[#DFDFD5] flex items-center justify-between gap-3">
+                            <button type="button" onclick="openTemplateModal('studio-portfolio-kit')" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors cursor-pointer">Preview &amp; Buy &#8599;</button>
+                            <button type="button" onclick="openTemplateModal('studio-portfolio-kit')" class="py-2.5 px-3.5 rounded-lg border border-[#DFDFD5] bg-[#FAFAF7] hover:bg-white text-xs font-bold text-slate-700 cursor-pointer">Specs</button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p id="store-empty" class="hidden text-center py-12 font-mono-tech text-xs text-slate-500">No templates match that filter. Try clearing your search.</p>
+            </div>
+        </section>
+
+        <!-- [02] All-Access Bundle + What's Included -->
+        <section class="py-20 px-5 sm:px-6 border-b border-[#DFDFD5] bg-[#EAEAE2]">
+            <div class="max-w-6xl mx-auto">
+                <div class="hb-card rounded-2xl p-8 sm:p-10 bg-[#FAFAF7] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+                    <div class="lg:col-span-8">
+                        <div class="section-tag mb-3">[02] ALL-ACCESS BUNDLE</div>
+                        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 leading-[1.08] mb-3">
+                            Get all 6 dashboard &amp; portal kits in one repo.
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-xl">
+                            Save 45% with the Hostbolt Complete Bundle &mdash; includes all ERPs, POS suites, booking portals, Supabase SQL schemas, and lifetime updates for your agency or dev team.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 lg:text-right flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4">
+                        <div>
+                            <p class="font-mono-tech text-[10px] font-bold text-slate-400 line-through price-tag" data-inr="&#8377;19,494" data-usd="$236">&#8377;19,494</p>
+                            <p class="font-display text-3xl sm:text-4xl font-extrabold text-[#4F46E5] price-tag" data-inr="&#8377;9,999" data-usd="$119">&#8377;9,999</p>
+                        </div>
+                        <button type="button" onclick="openTemplateModal('all-access-bundle')" class="inline-flex items-center gap-2 bg-[#09090B] hover:bg-slate-800 text-white px-5 py-3 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+                            Get All-Access Bundle &#8599;
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="hb-card rounded-xl p-6 bg-white">
+                        <p class="font-mono-tech text-[11px] font-bold text-[#4F46E5] mb-3">01</p>
+                        <h3 class="font-display text-base font-extrabold text-slate-900 mb-1.5">100% Source Code</h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">Clean, modular React / Next.js &amp; Tailwind CSS codebases ready to customize.</p>
+                    </div>
+                    <div class="hb-card rounded-xl p-6 bg-white">
+                        <p class="font-mono-tech text-[11px] font-bold text-[#4F46E5] mb-3">02</p>
+                        <h3 class="font-display text-base font-extrabold text-slate-900 mb-1.5">Unlimited Client Use</h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">Use across unlimited personal and client projects with zero recurring fees.</p>
+                    </div>
+                    <div class="hb-card rounded-xl p-6 bg-white">
+                        <p class="font-mono-tech text-[11px] font-bold text-[#4F46E5] mb-3">03</p>
+                        <h3 class="font-display text-base font-extrabold text-slate-900 mb-1.5">Setup Docs &amp; Schemas</h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">Includes `.env` templates, Supabase SQL migrations, and quickstart guides.</p>
+                    </div>
+                    <div class="hb-card rounded-xl p-6 bg-white">
+                        <p class="font-mono-tech text-[11px] font-bold text-[#4F46E5] mb-3">04</p>
+                        <h3 class="font-display text-base font-extrabold text-slate-900 mb-1.5">Need Customization?</h3>
+                        <p class="text-xs text-slate-500 font-medium leading-relaxed">Want us to deploy and brand it for your business? We ship custom setups in 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Native Modal Dialog for Template Preview & Purchase -->
+    <dialog id="template-modal" closedby="any" aria-labelledby="modal-title" class="m-auto bg-[#FAFAF7] rounded-2xl max-w-2xl w-[calc(100%-2rem)] p-6 sm:p-8 border border-[#DFDFD5] shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-4 mb-3">
+            <div>
+                <p id="modal-badge" class="font-mono-tech text-[10px] font-bold text-[#4F46E5] uppercase tracking-wider mb-1"></p>
+                <h1 id="modal-title" class="font-display text-2xl font-extrabold text-slate-900"></h1>
+            </div>
+            <form method="dialog">
+                <button type="submit" aria-label="Close modal" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">&times;</button>
+            </form>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span id="modal-price" class="font-mono-tech text-xs font-bold text-white bg-[#09090B] px-3 py-1 rounded"></span>
+            <span id="modal-license" class="font-mono-tech text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">Commercial License Included</span>
+        </div>
+
+        <video id="modal-video" controls autoplay muted loop playsinline class="hidden w-full rounded-xl border border-[#DFDFD5] mb-5 aspect-video bg-black"></video>
+
+        <p id="modal-summary" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+
+        <div class="bg-slate-50 rounded-xl p-4 border border-[#DFDFD5] mb-5">
+            <p class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">What&rsquo;s Included in the Download</p>
+            <ul id="modal-includes" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-6" id="modal-tags"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+            <a id="modal-buy-wa" href="#" target="_blank" rel="noopener" class="flex-1 text-center py-3 px-4 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors">
+                Buy &amp; Get Instant Access on WhatsApp &#8599;
+            </a>
+            <a id="modal-buy-mail" href="#" class="text-center py-3 px-4 rounded-lg border border-[#DFDFD5] bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors">
+                Request Invoice / UPI via Email
+            </a>
+        </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="bg-[#EAEAE2] pt-16 sm:pt-20 pb-8 px-5 sm:px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16">
+                <div class="lg:col-span-5">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-4">
+                        Need a custom<br>template setup?
+                    </h2>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed max-w-sm mb-6">
+                        Buy any dashboard kit as-is, or book a call for us to brand, connect your database, and deploy it in 48 hours.
+                    </p>
+                    <a href="/contact" class="inline-flex items-center gap-3 bg-[#4F46E5] hover:bg-[#4338CA] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm">
+                        Book a 15-min call
+                        <span class="bg-white/20 rounded px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Sitemap</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="/" class="hover:text-[#4F46E5]">Home</a></li>
+                            <li><a href="/work" class="hover:text-[#4F46E5]">Work</a></li>
+                            <li><a href="/store" class="text-slate-900 font-bold">Store</a></li>
+                            <li><a href="/services" class="hover:text-[#4F46E5]">Services</a></li>
+                            <li><a href="/about" class="hover:text-[#4F46E5]">About</a></li>
+                            <li><a href="/journal" class="hover:text-[#4F46E5]">Journal</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Company</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="/contact" class="hover:text-[#4F46E5]">Contact</a></li>
+                            <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#4F46E5]">hello@hostbolt.in</a></li>
+                            <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#4F46E5]">+91 75052 44271</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Social</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="https://www.linkedin.com/company/hostbolt/" target="_blank" rel="noopener" class="hover:text-[#4F46E5]">LinkedIn</a></li>
+                            <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#4F46E5]">WhatsApp</a></li>
+                            <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#4F46E5]">Email</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 pb-8 text-center">
+                <p class="footer-wordmark text-[17vw] sm:text-[15vw] lg:text-[175px]">Hostbolt</p>
+            </div>
+
+            <div class="pt-6 border-t border-[#DFDFD5] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[10px] text-slate-400 uppercase tracking-wider">
+                <p>&copy; 2026 HOSTBOLT STUDIO. ALL RIGHTS RESERVED.</p>
+                <p>AI SYSTEMS FOR TEAMS THAT CUT MANUAL WORK</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="skip-build-btn" class="skip-build-btn">&raquo; Skip build</button>
+
+    <script>
+        const STORE_TEMPLATES = {
+            'travel-erp-kit': {
+                badge: 'Dashboard & CRM · Next.js 15',
+                title: 'Travel ERP & CRM Dashboard Kit',
+                inr: '₹4,999',
+                usd: '$59',
+                videoUrl: 'videos/09_travel_crm_portfolio.mp4',
+                summary: 'A complete multi-page operational ERP dashboard for travel agencies & B2B/B2C tour operators. Includes lead pipeline, itinerary builder, GST invoice PDF generator, and vendor ledger tracking.',
+                includes: [
+                    'Full Next.js 15 + Tailwind CSS + Supabase codebase',
+                    'Automated GST Invoice & Transport Voucher PDF engine',
+                    'B2B agent & vendor payment reconciliation ledgers',
+                    'SQL schema migrations + setup documentation'
+                ],
+                tags: ['Next.js 15', 'Supabase', 'PDF Engine', 'Tailwind CSS', 'Commercial License']
+            },
+            'hotel-pos-kit': {
+                badge: 'POS & Hospitality · React',
+                title: 'Hotel Front-Desk & QR Check-In Suite',
+                inr: '₹3,999',
+                usd: '$49',
+                videoUrl: 'videos/02_hotel_crm_portfolio.mp4',
+                summary: 'Contactless QR guest registration paired with a live front-desk room status dashboard, housekeeping board, and thermal/A4 GST billing.',
+                includes: [
+                    'Guest QR self check-in & ID upload flow',
+                    'Live room occupancy & housekeeping status dashboard',
+                    'Bluetooth thermal KOT & GST invoice print templates',
+                    'Full source code + setup walkthrough'
+                ],
+                tags: ['React', 'Thermal Print', 'GST Billing', 'QR Onboarding', 'Commercial License']
+            },
+            'showroom-pos-kit': {
+                badge: 'Retail POS · Next.js',
+                title: 'Showroom POS & Commission Dashboard',
+                inr: '₹3,499',
+                usd: '$45',
+                videoUrl: 'videos/06_retail_pos_portfolio.mp4',
+                summary: 'High-speed retail & salon POS dashboard with barcode/SKU checkout, staff commission calculation, inventory alerts, and WhatsApp digital receipts.',
+                includes: [
+                    'Barcode/SKU billing & multi-payment checkout UI',
+                    'Automated staff commission & daily closing reports',
+                    'WhatsApp digital receipt webhook template',
+                    'Full source code + unlimited client license'
+                ],
+                tags: ['Next.js', 'POS UI', 'Inventory', 'WhatsApp API', 'Commercial License']
+            },
+            'hotel-booking-kit': {
+                badge: 'Booking Portal · Next.js',
+                title: 'Hotel & Banquet Direct Booking Kit',
+                inr: '₹2,499',
+                usd: '$29',
+                videoUrl: 'videos/03_hotel_website_1_portfolio.mp4',
+                summary: 'Commission-free hotel and resort booking portal template engineered for local SEO, room & banquet discovery, and direct WhatsApp reservations.',
+                includes: [
+                    'Responsive multi-page hotel & banquet UI',
+                    'Room tariff cards, gallery & direct inquiry form',
+                    'Local SEO JSON-LD schema & WhatsApp handoff',
+                    'Full source code + deployment guide'
+                ],
+                tags: ['Next.js', 'Local SEO', 'Direct Booking', 'Tailwind CSS']
+            },
+            'travel-portal-kit': {
+                badge: 'Booking Portal · Travel & Tours',
+                title: 'Expedition & Tour Package Portal Kit',
+                inr: '₹2,499',
+                usd: '$29',
+                videoUrl: 'videos/11_trovenza_website_portfolio.mp4',
+                summary: 'Conversion-focused travel portal template with curated tour grids, day-by-day itinerary layouts, fleet showcases, and instant WhatsApp quote triggers.',
+                includes: [
+                    'Curated tour package & destination landing pages',
+                    'Structured itinerary & pricing breakdown components',
+                    'Pre-filled WhatsApp quote & lead capture modal',
+                    'Full source code + lifetime updates'
+                ],
+                tags: ['Next.js', 'Travel Web', 'Conversion UX', 'Tailwind CSS']
+            },
+            'studio-portfolio-kit': {
+                badge: 'Portfolio UI Kit · 99 Lighthouse',
+                title: 'Luxury Studio & Agency Portfolio Kit',
+                inr: '₹1,999',
+                usd: '$25',
+                videoUrl: 'videos/01_lines_and_thoughts_portfolio.mp4',
+                summary: 'Minimal editorial portfolio template built for architects, interior designers, and studios seeking sub-second performance and high-intent client inquiries.',
+                includes: [
+                    'Editorial project grid & case-study detail layouts',
+                    'Edge-optimized media & 99 Lighthouse structure',
+                    'Direct consultation & WhatsApp capture flow',
+                    'Full source code + lifetime updates'
+                ],
+                tags: ['Next.js', 'Motion', 'Technical SEO', '99 Lighthouse']
+            },
+            'all-access-bundle': {
+                badge: 'Complete Bundle · Save 45%',
+                title: 'Hostbolt All-Access Bundle (All 6 Kits)',
+                inr: '₹9,999',
+                usd: '$119',
+                videoUrl: 'videos/09_travel_crm_portfolio.mp4',
+                summary: 'Every dashboard, ERP, POS suite, and booking portal in the Hostbolt Store — packaged with unlimited commercial client rights and lifetime updates.',
+                includes: [
+                    'All 6 full production repositories (ERP, Hotel POS, Retail POS + 3 Portals)',
+                    'Unlimited commercial license for client & agency projects',
+                    'Supabase SQL schemas & WhatsApp API starter templates',
+                    'Priority support & lifetime template updates'
+                ],
+                tags: ['All 6 Kits', 'Agency License', 'Next.js 15', 'Supabase', 'Lifetime Updates']
+            }
+        };
+
+        let activeCurrency = 'INR';
+        let activeFilter = 'all';
+        const modal = document.getElementById('template-modal');
+        const modalVideo = document.getElementById('modal-video');
+
+        function setCurrency(curr) {
+            activeCurrency = curr;
+            document.querySelectorAll('.currency-btn').forEach(btn => {
+                const isActive = btn.dataset.currency === curr;
+                btn.classList.toggle('bg-[#4F46E5]', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-slate-600', !isActive);
+            });
+            document.querySelectorAll('.price-tag').forEach(el => {
+                el.textContent = curr === 'INR' ? el.dataset.inr : el.dataset.usd;
+            });
+        }
+
+        document.querySelectorAll('.currency-btn').forEach(btn => {
+            btn.addEventListener('click', () => setCurrency(btn.dataset.currency));
+        });
+
+        function applyStoreFilters() {
+            const q = (document.getElementById('store-search').value || '').trim().toLowerCase();
+            let visibleCount = 0;
+            document.querySelectorAll('.store-item').forEach(item => {
+                const cats = (item.dataset.category || '').split(' ');
+                const text = (item.dataset.search + ' ' + item.textContent).toLowerCase();
+                const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
+                const matchSearch = !q || text.includes(q);
+                const show = matchCat && matchSearch;
+                item.style.display = show ? '' : 'none';
+                if (show) visibleCount++;
+            });
+            document.getElementById('store-empty').classList.toggle('hidden', visibleCount > 0);
+        }
+
+        document.querySelectorAll('.store-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.store-filter-btn').forEach(b => {
+                    b.classList.remove('bg-[#4F46E5]', 'text-white', 'border-[#4F46E5]', 'font-bold');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-[#DFDFD5]', 'font-semibold');
+                });
+                btn.classList.add('bg-[#4F46E5]', 'text-white', 'border-[#4F46E5]', 'font-bold');
+                btn.classList.remove('bg-white', 'text-slate-600', 'border-[#DFDFD5]', 'font-semibold');
+                activeFilter = btn.dataset.filter;
+                applyStoreFilters();
+            });
+        });
+
+        document.getElementById('store-search').addEventListener('input', applyStoreFilters);
+
+        function openTemplateModal(id) {
+            const t = STORE_TEMPLATES[id];
+            if (!t || !modal) return;
+            const price = activeCurrency === 'INR' ? t.inr : t.usd;
+            document.getElementById('modal-badge').textContent = t.badge;
+            document.getElementById('modal-title').textContent = t.title;
+            document.getElementById('modal-price').textContent = price;
+            document.getElementById('modal-summary').textContent = t.summary;
+            document.getElementById('modal-includes').innerHTML = t.includes
+                .map(i => `<li class="flex items-start gap-2.5"><span class="text-[#4F46E5] font-bold">&#10003;</span><span>${i}</span></li>`)
+                .join('');
+            document.getElementById('modal-tags').innerHTML = t.tags
+                .map(tag => `<span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono-tech text-[10px] uppercase">${tag}</span>`)
+                .join('');
+
+            if (modalVideo && t.videoUrl) {
+                modalVideo.src = t.videoUrl;
+                modalVideo.classList.remove('hidden');
+                modalVideo.play().catch(() => {});
+            }
+
+            const msg = encodeURIComponent(`Hi Hostbolt! I want to purchase "${t.title}" (${price}). Please share the payment link and repo access.`);
+            document.getElementById('modal-buy-wa').href = `https://wa.me/917505244271?text=${msg}`;
+            const mailSub = encodeURIComponent(`Template Purchase: ${t.title} (${price})`);
+            document.getElementById('modal-buy-mail').href = `mailto:hello@hostbolt.in?subject=${mailSub}&body=${msg}`;
+
+            modal.showModal();
+        }
+
+        if (modal) {
+            modal.addEventListener('close', () => {
+                if (modalVideo) {
+                    modalVideo.pause();
+                    modalVideo.removeAttribute('src');
+                }
+            });
+
+            // Light-dismiss fallback for browsers without <dialog closedby="any">
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                const isOutside = (e, dlg) => {
+                    const r = dlg.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                let pressedOutside = false;
+                modal.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, modal); });
+                modal.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e, modal)) modal.close(); });
+            }
+        }
+
+        const urlTpl = new URLSearchParams(window.location.search).get('template');
+        if (urlTpl && STORE_TEMPLATES[urlTpl]) {
+            openTemplateModal(urlTpl);
+        }
+    </script>
+    <script src="scripts.js"></script>
+</body>
+</html>
