@@ -288,9 +288,37 @@ body {
     html {
         scroll-behavior: auto;
     }
-    .logo-marquee-track {
+    .logo-marquee-track,
+    .store-marquee-left,
+    .store-marquee-right {
         animation: none;
     }
+}
+
+/* Store Hero 2-Row Showcase Marquee */
+.store-marquee-left {
+    display: flex;
+    width: max-content;
+    gap: 1.25rem;
+    animation: storeMarqueeLeft 38s linear infinite;
+}
+.store-marquee-right {
+    display: flex;
+    width: max-content;
+    gap: 1.25rem;
+    animation: storeMarqueeRight 42s linear infinite;
+}
+.store-marquee-left:hover,
+.store-marquee-right:hover {
+    animation-play-state: paused;
+}
+@keyframes storeMarqueeLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@keyframes storeMarqueeRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
 }
 
 /* Native Modal Dialog Scroll Containment */
