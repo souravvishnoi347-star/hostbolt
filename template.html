@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Details | Hostbolt Store</title>
+    <meta name="description" content="Explore full template overview, key features, pages included, and instant source code access on the Hostbolt Store.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hostbolt.in/template">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Template Details | Hostbolt Store">
+    <meta property="og:description" content="Production-ready Next.js, React &amp; Tailwind CSS dashboard templates, POS suites, and booking portals with full source code.">
+    <meta property="og:url" content="https://hostbolt.in/template">
+    <meta property="og:site_name" content="Hostbolt">
+    <meta property="og:image" content="https://hostbolt.in/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hostbolt.in/og-image.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#F5F5F0] text-slate-900 antialiased selection:bg-[#4F46E5] selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#F5F5F0]/92 backdrop-blur-md border-b border-[#DFDFD5]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <img src="logo-mark.png" alt="Hostbolt" class="h-7 w-7 object-contain" onerror="this.style.display='none'; document.getElementById('logo-mark').classList.remove('hidden');">
+                <span id="logo-mark" class="hidden w-7 h-7 rounded-md bg-[#4F46E5] text-white flex items-center justify-center font-display font-extrabold text-sm">H</span>
+                <span class="font-display text-lg font-extrabold tracking-tight text-slate-900">Hostbolt<span class="text-[#4F46E5]">.</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium" aria-label="Primary Navigation">
+                <a href="/work" class="nav-link">Work</a>
+                <a href="/store" class="nav-link active">Store</a>
+                <a href="/services" class="nav-link">Services</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/journal" class="nav-link">Journal</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <div class="hidden sm:inline-flex rounded-lg border border-[#DFDFD5] bg-white p-0.5">
+                    <button type="button" data-currency="INR" class="currency-btn px-2.5 py-1 rounded-md bg-[#4F46E5] text-white font-mono-tech text-[10px] font-bold cursor-pointer">INR &#8377;</button>
+                    <button type="button" data-currency="USD" class="currency-btn px-2.5 py-1 rounded-md text-slate-600 font-mono-tech text-[10px] font-bold cursor-pointer">USD $</button>
+                </div>
+                <a href="/store#all-access" class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#09090B] hover:bg-slate-800 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all shadow-sm whitespace-nowrap shrink-0">
+                    All Access
+                    <span class="bg-white/20 rounded px-1 sm:px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-[#DFDFD5] text-slate-700" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#DFDFD5] bg-[#FAFAF7] px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="/work" class="block text-slate-600">Work</a>
+            <a href="/store" class="block text-[#4F46E5] font-bold">Store</a>
+            <a href="/services" class="block text-slate-600">Services</a>
+            <a href="/about" class="block text-slate-600">About</a>
+            <a href="/journal" class="block text-slate-600">Journal</a>
+            <a href="/contact" class="block text-slate-600">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Breadcrumb + 2-Column Template Detail -->
+        <section class="pt-10 pb-16 sm:pt-12 sm:pb-20 px-5 sm:px-6 border-b border-[#DFDFD5] bg-[#F5F5F0]">
+            <div class="max-w-6xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+                    <a href="/" class="hover:text-[#4F46E5]">Home</a>
+                    <span>&rsaquo;</span>
+                    <a href="/store" class="hover:text-[#4F46E5]">Templates</a>
+                    <span>&rsaquo;</span>
+                    <span id="tpl-crumb" class="text-slate-900 font-semibold">Template</span>
+                </nav>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left Main Column (8 cols) -->
+                    <div class="lg:col-span-8">
+                        <h1 id="tpl-title" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.06] mb-4"></h1>
+                        <p id="tpl-lead" class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mb-7"></p>
+
+                        <!-- Main Showcase Player -->
+                        <div class="relative rounded-2xl overflow-hidden bg-[#09090B] border border-[#DFDFD5] aspect-[16/10] shadow-md mb-4">
+                            <video id="tpl-video" controls autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+                            <img id="tpl-slide-img" src="" alt="Template preview" class="hidden w-full h-full object-cover">
+                            <button type="button" onclick="stepGallery(-1)" aria-label="Previous preview" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#09090B] flex items-center justify-center font-bold shadow cursor-pointer">&larr;</button>
+                            <button type="button" onclick="stepGallery(1)" aria-label="Next preview" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#09090B] flex items-center justify-center font-bold shadow cursor-pointer">&rarr;</button>
+                        </div>
+
+                        <!-- 4-Thumbnail Gallery Strip -->
+                        <div id="tpl-thumbs" class="grid grid-cols-4 gap-3 mb-12"></div>
+
+                        <!-- Template Overview -->
+                        <div class="mb-10">
+                            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">Template Overview</h2>
+                            <div id="tpl-overview" class="space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+                        </div>
+
+                        <!-- Key Features -->
+                        <div>
+                            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">Key Features</h2>
+                            <ul id="tpl-features" class="space-y-3 text-sm text-slate-600 leading-relaxed"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Sticky Sidebar (4 cols) -->
+                    <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+                        <!-- Purchase Card -->
+                        <div class="bg-white border border-[#DFDFD5] rounded-2xl p-6 shadow-sm">
+                            <ul class="space-y-3 text-xs sm:text-sm font-medium text-slate-700 mb-6">
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full border border-[#DFDFD5] flex items-center justify-center text-[10px] text-[#4F46E5] font-bold">&#10003;</span><span>One-time Payment</span></li>
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full border border-[#DFDFD5] flex items-center justify-center text-[10px] text-[#4F46E5] font-bold">&#10003;</span><span>Commercial License</span></li>
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full border border-[#DFDFD5] flex items-center justify-center text-[10px] text-[#4F46E5] font-bold">&#10003;</span><span>Lifetime Updates &amp; Support</span></li>
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full border border-[#DFDFD5] flex items-center justify-center text-[10px] text-[#4F46E5] font-bold">&#10003;</span><span>100% Full Source Code</span></li>
+                            </ul>
+
+                            <div class="space-y-2.5">
+                                <a id="tpl-preview-btn" href="#tpl-video" class="hidden w-full text-center py-3 px-4 rounded-full border border-[#DFDFD5] bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold transition-colors">
+                                    Live Preview &#8599;
+                                </a>
+                                <a id="tpl-buy-btn" href="#" target="_blank" rel="noopener" class="block w-full text-center py-3 px-4 rounded-full bg-[#09090B] hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                                    Buy Now
+                                </a>
+                                <a href="/template?id=all-access-bundle" class="block w-full text-center py-3 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors">
+                                    Get All Access
+                                </a>
+                                <a id="tpl-mail-btn" href="#" class="block w-full text-center py-2 text-[11px] font-semibold text-slate-500 hover:text-[#4F46E5]">
+                                    Need GST Invoice or UPI? Email us &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pages Included Card -->
+                        <div class="bg-white border border-[#DFDFD5] rounded-2xl p-6 shadow-sm">
+                            <h2 class="font-display text-sm font-extrabold text-slate-900 mb-3">Pages &amp; Modules Included</h2>
+                            <ul id="tpl-pages" class="space-y-2 text-xs text-slate-600 font-medium"></ul>
+                            <div id="tpl-tags" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-[#DFDFD5]"></div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Related Templates (4-Column Grid) -->
+        <section class="py-16 px-5 sm:px-6 bg-[#FAFAF7] border-b border-[#DFDFD5]">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">Related Templates</h2>
+                <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- 3. Dark All-Access Membership Banner -->
+        <section class="relative py-20 sm:py-24 px-5 sm:px-6 bg-[#09090B] text-white overflow-hidden border-b border-white/10">
+            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(79,70,229,0.22) 0%, transparent 72%);"></div>
+            <div class="hidden lg:block absolute -left-16 top-8 w-64 aspect-[16/10] rounded-xl overflow-hidden border border-white/20 shadow-2xl -rotate-12 opacity-80">
+                <img src="videos/09_travel_crm_portfolio.jpg" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="hidden lg:block absolute -left-10 bottom-8 w-64 aspect-[16/10] rounded-xl overflow-hidden border border-white/20 shadow-2xl rotate-6 opacity-80">
+                <img src="videos/02_hotel_crm_portfolio.jpg" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="hidden lg:block absolute -right-16 top-8 w-64 aspect-[16/10] rounded-xl overflow-hidden border border-white/20 shadow-2xl rotate-12 opacity-80">
+                <img src="videos/11_trovenza_website_portfolio.jpg" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="hidden lg:block absolute -right-10 bottom-8 w-64 aspect-[16/10] rounded-xl overflow-hidden border border-white/20 shadow-2xl -rotate-6 opacity-80">
+                <img src="videos/01_lines_and_thoughts_portfolio.jpg" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <div class="relative max-w-2xl mx-auto text-center">
+                <p class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[#818CF8] mb-4">
+                    ALL-ACCESS BUNDLE &middot; SAVE 45%
+                </p>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] mb-4">
+                    Get Membership with<br>all templates included
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300 font-medium leading-relaxed max-w-lg mx-auto mb-8">
+                    Unlock every dashboard, ERP, POS suite, and booking portal for <strong class="text-white price-tag" data-inr="&#8377;9,999" data-usd="$119">&#8377;9,999</strong> one-time with unlimited commercial rights.
+                </p>
+                <a href="/template?id=all-access-bundle" class="inline-flex items-center gap-2.5 bg-white hover:bg-indigo-50 text-[#09090B] px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-colors">
+                    Get All Access Now &#8599;
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. Frequently Asked Questions -->
+        <section class="py-16 sm:py-20 px-5 sm:px-6 bg-[#F5F5F0] border-b border-[#DFDFD5]">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-[1.08] mb-4">
+                        Frequently Asked<br>Questions
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed max-w-sm">
+                        Everything you need to know about licensing, source code delivery, and customization.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 bg-white border border-[#DFDFD5] rounded-2xl divide-y divide-[#DFDFD5] px-6 shadow-sm">
+                    <details class="group py-5" open>
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>What is included in each template purchase?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            You get the complete Next.js / React + Tailwind CSS source code repository, Supabase SQL schemas (where applicable), setup documentation, and a commercial license.
+                        </p>
+                    </details>
+                    <details class="group py-5">
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Can I use this for multiple client projects?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            Yes. Every purchase includes a commercial agency license for unlimited client deployments.
+                        </p>
+                    </details>
+                    <details class="group py-5">
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Can Hostbolt customize and deploy it for me?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            Yes &mdash; we offer a 48-hour done-for-you setup to brand the UI, connect your database, and deploy to your custom domain.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#EAEAE2] pt-16 sm:pt-20 pb-8 px-5 sm:px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16">
+                <div class="lg:col-span-5">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-4">
+                        Need a custom<br>template setup?
+                    </h2>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed max-w-sm mb-6">
+                        Book a 15-minute call and we&rsquo;ll brand, connect your database, and deploy it in 48 hours.
+                    </p>
+                    <a href="/contact" class="inline-flex items-center gap-3 bg-[#4F46E5] hover:bg-[#4338CA] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm">
+                        Book a 15-min call <span class="bg-white/20 rounded px-1.5 py-0.5 text-[10px]">&#8599;</span>
+                    </a>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Sitemap</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="/" class="hover:text-[#4F46E5]">Home</a></li>
+                            <li><a href="/work" class="hover:text-[#4F46E5]">Work</a></li>
+                            <li><a href="/store" class="text-slate-900 font-bold">Store</a></li>
+                            <li><a href="/services" class="hover:text-[#4F46E5]">Services</a></li>
+                            <li><a href="/about" class="hover:text-[#4F46E5]">About</a></li>
+                            <li><a href="/journal" class="hover:text-[#4F46E5]">Journal</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Company</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="/contact" class="hover:text-[#4F46E5]">Contact</a></li>
+                            <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#4F46E5]">hello@hostbolt.in</a></li>
+                            <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#4F46E5]">+91 75052 44271</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Social</p>
+                        <ul class="space-y-2 font-medium text-slate-600">
+                            <li><a href="https://www.linkedin.com/company/hostbolt/" target="_blank" rel="noopener" class="hover:text-[#4F46E5]">LinkedIn</a></li>
+                            <li><a href="https://wa.me/917505244271" target="_blank" rel="noopener" class="hover:text-[#4F46E5]">WhatsApp</a></li>
+                            <li><a href="mailto:hello@hostbolt.in" class="hover:text-[#4F46E5]">Email</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-4 pb-8 text-center">
+                <p class="footer-wordmark text-[17vw] sm:text-[15vw] lg:text-[175px]">Hostbolt</p>
+            </div>
+            <div class="pt-6 border-t border-[#DFDFD5] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[10px] text-slate-400 uppercase tracking-wider">
+                <p>&copy; 2026 HOSTBOLT STUDIO. ALL RIGHTS RESERVED.</p>
+                <p>AI SYSTEMS FOR TEAMS THAT CUT MANUAL WORK</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const TEMPLATES = {
+            'travel-erp-kit': {
+                category: 'ERP & CRM',
+                title: 'Travel ERP & CRM Kit',
+                lead: 'A complete multi-page operational ERP dashboard for travel agencies & B2B/B2C tour operators, engineered to automate GST invoicing, transport vouchers, and vendor ledgers.',
+                inr: '₹4,999', usd: '$59',
+                video: 'videos/09_travel_crm_portfolio.mp4',
+                poster: 'videos/09_travel_crm_portfolio.jpg',
+                thumbs: ['videos/09_travel_crm_portfolio.jpg', 'videos/10_triloki_website_portfolio.jpg', 'videos/02_hotel_crm_portfolio.jpg', 'videos/06_retail_pos_portfolio.jpg'],
+                overview: [
+                    'Built to replace messy spreadsheets for tour operators and travel agencies. Manage incoming B2B & B2C inquiries, build structured itineraries, and track vendor payouts in one clean dashboard.',
+                    'Includes a built-in PDF generation engine for branded GST invoices and transport/hotel vouchers, plus Supabase Row-Level Security schemas so your team data stays isolated and fast.'
+                ],
+                features: [
+                    ['Automated GST PDF Engine', 'Generate compliant B2B & B2C GST invoices and transport vouchers in one click.'],
+                    ['Multi-Tier Vendor Ledgers', 'Track hotel, cab, and agent balances with real-time payment reconciliation.'],
+                    ['Modular Next.js 15 Stack', 'Clean App Router structure with Tailwind CSS and Supabase Postgres.'],
+                    ['Full Source Ownership', 'Deploy on your own Vercel, Firebase, or VPS with zero vendor lock-in.']
+                ],
+                pages: ['Executive Dashboard', 'Leads & CRM Pipeline', 'Itinerary & Quote Builder', 'GST Invoice PDF Generator', 'Vendor & Agent Ledgers', 'Team Roles & Settings'],
+                tags: ['Next.js 15', 'Supabase', 'PDF Engine', 'Tailwind CSS']
+            },
+            'hotel-pos-kit': {
+                category: 'Hospitality POS',
+                title: 'Hotel Front-Desk & QR Suite',
+                lead: 'Contactless QR guest check-in paired with a live front-desk room status dashboard, housekeeping board, and thermal/A4 GST billing.',
+                inr: '₹3,999', usd: '$49',
+                video: 'videos/02_hotel_crm_portfolio.mp4',
+                poster: 'videos/02_hotel_crm_portfolio.jpg',
+                thumbs: ['videos/02_hotel_crm_portfolio.jpg', 'videos/03_hotel_website_1_portfolio.jpg', 'videos/04_hotel_website_2_portfolio.jpg', 'videos/06_retail_pos_portfolio.jpg'],
+                overview: [
+                    'Eliminate front-desk check-in queues during peak hours. Arriving guests scan a desk QR code, submit ID details in 30 seconds, and sync directly into your live room status board.',
+                    'Includes Bluetooth thermal KOT and GST invoice printing layouts designed for hotels, resorts, and homestays.'
+                ],
+                features: [
+                    ['30-Second QR Onboarding', 'Mobile-first guest registration & ID upload form.'],
+                    ['Live Room & Housekeeping Board', 'Color-coded occupancy, check-out alerts, and cleaning status.'],
+                    ['Thermal KOT & GST Billing', 'Print-ready 80mm thermal and A4 GST invoice templates.'],
+                    ['Responsive React Architecture', 'Works smoothly on front-desk tablets, laptops, and phones.']
+                ],
+                pages: ['Room Occupancy Board', 'QR Guest Check-In Flow', 'Folio & GST Billing POS', 'Kitchen KOT Print View', 'Housekeeping Tracker'],
+                tags: ['React', 'Thermal Print', 'GST POS', 'QR Onboarding']
+            },
+            'showroom-pos-kit': {
+                category: 'Retail POS',
+                title: 'Showroom POS & Commission Kit',
+                lead: 'High-speed retail & salon POS dashboard with barcode/SKU checkout, staff commission calculation, inventory alerts, and WhatsApp digital receipts.',
+                inr: '₹3,499', usd: '$45',
+                video: 'videos/06_retail_pos_portfolio.mp4',
+                poster: 'videos/06_retail_pos_portfolio.jpg',
+                thumbs: ['videos/06_retail_pos_portfolio.jpg', 'videos/02_hotel_crm_portfolio.jpg', 'videos/09_travel_crm_portfolio.jpg', 'videos/01_lines_and_thoughts_portfolio.jpg'],
+                overview: [
+                    'Designed for high-volume apparel showrooms and multi-chair luxury salons that need fast billing without clunky legacy desktop software.',
+                    'Automatically calculates daily staff commissions, tracks low-stock SKUs, and sends branded digital receipts straight to customers on WhatsApp.'
+                ],
+                features: [
+                    ['Fast SKU & Barcode Checkout', 'Keyboard-friendly cart, split payments, and discount rules.'],
+                    ['Staff Commission Engine', 'Automatic per-sale commission attribution and daily closing reports.'],
+                    ['WhatsApp Digital Receipts', 'Webhook-ready payload to send paperless bills to customers.'],
+                    ['Clean Tailwind UI', 'Modular components ready to connect to your inventory DB.']
+                ],
+                pages: ['POS Billing Register', 'Inventory & SKU Manager', 'Staff Commission Reports', 'Customer Loyalty Directory', 'Daily Closing Summary'],
+                tags: ['Next.js', 'POS UI', 'WhatsApp API', 'Tailwind CSS']
+            },
+            'hotel-booking-kit': {
+                category: 'Hospitality',
+                title: 'Hotel & Banquet Direct Booking Kit',
+                lead: 'Commission-free hotel and banquet booking portal engineered for local SEO, room discovery, and instant WhatsApp reservations.',
+                inr: '₹2,499', usd: '$29',
+                video: 'videos/03_hotel_website_1_portfolio.mp4',
+                poster: 'videos/03_hotel_website_1_portfolio.jpg',
+                liveUrl: 'https://hotelsatyamswagat.in',
+                thumbs: ['videos/03_hotel_website_1_portfolio.jpg', 'videos/04_hotel_website_2_portfolio.jpg', 'videos/02_hotel_crm_portfolio.jpg', 'videos/05_rajaji_safari_portfolio.jpg'],
+                overview: [
+                    'Stop losing 18–25% of every booking to OTA aggregators. This high-converting hospitality template showcases rooms, banquet halls, and amenities with zero-friction direct booking.',
+                    'Includes local SEO JSON-LD schema, responsive image galleries, and pre-filled WhatsApp reservation handoff.'
+                ],
+                features: [
+                    ['Zero OTA Commission Flow', 'Direct check-in/check-out inquiry routed to WhatsApp & email.'],
+                    ['Local SEO & Schema Markup', 'Hotel & FAQ structured data built in for Google Maps & AI search.'],
+                    ['Room & Banquet Showcases', 'Dedicated tariff cards, amenity icons, and gallery sections.'],
+                    ['Sub-Second Performance', 'Lightweight markup and optimized media loading.']
+                ],
+                pages: ['Home Showcase', 'Rooms & Suites', 'Banquet & Events', 'Local Attractions', 'Direct Booking Contact'],
+                tags: ['Next.js', 'Local SEO', 'Direct Booking', 'Hospitality']
+            },
+            'travel-portal-kit': {
+                category: 'Travel Portal',
+                title: 'Trovenza Expedition & Tour Kit',
+                lead: 'Conversion-focused travel portal template with curated tour grids, day-by-day itinerary layouts, fleet showcases, and instant WhatsApp quote triggers.',
+                inr: '₹2,499', usd: '$29',
+                video: 'videos/11_trovenza_website_portfolio.mp4',
+                poster: 'videos/11_trovenza_website_portfolio.jpg',
+                liveUrl: 'https://trovenza.com',
+                thumbs: ['videos/11_trovenza_website_portfolio.jpg', 'videos/10_triloki_website_portfolio.jpg', 'videos/05_rajaji_safari_portfolio.jpg', 'videos/07_safari_2_portfolio.jpg'],
+                overview: [
+                    'Built for tour operators selling curated pilgrimage, Himalayan, and group expedition packages. Turns casual browsers into high-intent WhatsApp leads.',
+                    'Every package card includes structured inclusions, departure highlights, and one-tap pre-filled quote requests.'
+                ],
+                features: [
+                    ['Curated Package Discovery', 'Filterable tour grids by destination, duration, and season.'],
+                    ['Day-by-Day Itinerary UI', 'Clean expandable schedules with inclusions and exclusions.'],
+                    ['Fleet & Stay Showcases', 'Dedicated sections to build trust with travelers.'],
+                    ['Pre-Filled WhatsApp Quotes', 'Captures package name and traveler count automatically.']
+                ],
+                pages: ['Home & Featured Tours', 'Package Detail & Itinerary', 'Fleet & Transport', 'About & Trust', 'Instant Quote Modal'],
+                tags: ['Next.js', 'Travel Web', 'Conversion UX', 'WhatsApp CRO']
+            },
+            'studio-portfolio-kit': {
+                category: 'Agency & Studio',
+                title: 'Luxury Studio & Agency Portfolio Kit',
+                lead: 'Minimal editorial portfolio template built for architects, interior designers, and studios seeking 99 Lighthouse performance and high-intent client inquiries.',
+                inr: '₹1,999', usd: '$25',
+                video: 'videos/01_lines_and_thoughts_portfolio.mp4',
+                poster: 'videos/01_lines_and_thoughts_portfolio.jpg',
+                liveUrl: 'https://linesandthoughts.in',
+                thumbs: ['videos/01_lines_and_thoughts_portfolio.jpg', 'videos/03_hotel_website_1_portfolio.jpg', 'videos/11_trovenza_website_portfolio.jpg', 'videos/09_travel_crm_portfolio.jpg'],
+                overview: [
+                    'Designed for architecture firms, interior studios, and creative agencies where visual typography and fast image delivery sell the work.',
+                    'Scores 99 on Lighthouse Performance with clean editorial grids, smooth micro-interactions, and direct consultation capture.'
+                ],
+                features: [
+                    ['99 Lighthouse Performance', 'Ultra-fast static structure with zero layout shift.'],
+                    ['Editorial Case Study Grids', 'Showcase photography, specs, and project outcomes cleanly.'],
+                    ['Smooth Motion & Transitions', 'Subtle hover states and responsive mobile navigation.'],
+                    ['Technical SEO Ready', 'Semantic HTML5, Open Graph tags, and clean URLs.']
+                ],
+                pages: ['Editorial Home', 'Selected Works Grid', 'Project Detail View', 'Studio & Philosophy', 'Consultation Contact'],
+                tags: ['Next.js', '99 Lighthouse', 'Technical SEO', 'Motion']
+            },
+            'safari-portal-kit': {
+                category: 'Travel & Safari',
+                title: 'Safari Jeep & Zone Booking Kit',
+                lead: 'High-converting wildlife safari discovery & jeep booking template with zone guides, timings, and one-tap WhatsApp slot inquiry.',
+                inr: '₹2,299', usd: '$27',
+                video: 'videos/05_rajaji_safari_portfolio.mp4',
+                poster: 'videos/05_rajaji_safari_portfolio.jpg',
+                liveUrl: 'https://rajajitigerreservesafari.com',
+                thumbs: ['videos/05_rajaji_safari_portfolio.jpg', 'videos/07_safari_2_portfolio.jpg', 'videos/08_safari_3_portfolio.jpg', 'videos/11_trovenza_website_portfolio.jpg'],
+                overview: [
+                    'Built specifically for national park safari operators and wildlife resorts to capture seasonal search traffic without paying aggregator commissions.',
+                    'Clear zone comparisons, morning/evening shift timings, and instant WhatsApp slot booking.'
+                ],
+                features: [
+                    ['Safari Zone & Timing Guides', 'Structured cards for each gate, route, and season.'],
+                    ['One-Tap WhatsApp Slot Inquiry', 'Pre-fills selected zone, date, and jeep count.'],
+                    ['Local SEO Architecture', 'Built to rank for high-intent wildlife tourism keywords.'],
+                    ['Mobile-First UX', 'Fast browsing for travelers booking on the go.']
+                ],
+                pages: ['Home & Zones', 'Safari Timings & Tariffs', 'Wildlife Gallery', 'Guidelines & FAQ', 'Booking Inquiry'],
+                tags: ['Tourism', 'Local SEO', 'WhatsApp CRO', 'Next.js']
+            },
+            'boutique-hotel-kit': {
+                category: 'Hospitality',
+                title: 'Boutique Hotel Direct Stay Kit',
+                lead: 'Clean boutique hotel website template with room tariff cards, local attraction guides, and commission-free WhatsApp reservations.',
+                inr: '₹2,199', usd: '$25',
+                video: 'videos/04_hotel_website_2_portfolio.mp4',
+                poster: 'videos/04_hotel_website_2_portfolio.jpg',
+                liveUrl: 'https://hotelaadvikinn.com',
+                thumbs: ['videos/04_hotel_website_2_portfolio.jpg', 'videos/03_hotel_website_1_portfolio.jpg', 'videos/02_hotel_crm_portfolio.jpg', 'videos/05_rajaji_safari_portfolio.jpg'],
+                overview: [
+                    'A warm, modern hospitality template designed for boutique hotels and city inns that want direct bookings without complex PMS overhead.',
+                    'Showcases room categories, amenities, and nearby landmarks with instant WhatsApp reservation handoff.'
+                ],
+                features: [
+                    ['Room & Tariff Cards', 'Clean pricing, occupancy, and amenity highlights.'],
+                    ['Direct WhatsApp Reservations', 'Instant guest inquiry without OTA commissions.'],
+                    ['Fast Media Delivery', 'Poster-backed previews and responsive image grids.'],
+                    ['Easy Brand Customization', 'Swap colors, logos, and copy in minutes.']
+                ],
+                pages: ['Home', 'Rooms & Tariffs', 'Amenities', 'Location & Guide', 'Book Direct'],
+                tags: ['Hospitality', 'Direct Booking', 'Tailwind CSS']
+            },
+            'group-tour-kit': {
+                category: 'Travel & Tours',
+                title: 'Group Tour & Package Portal Kit',
+                lead: 'Multi-destination group tour portal template with departure dates, pricing breakdowns, and instant WhatsApp quote capture.',
+                inr: '₹2,499', usd: '$29',
+                video: 'videos/10_triloki_website_portfolio.mp4',
+                poster: 'videos/10_triloki_website_portfolio.jpg',
+                liveUrl: 'https://trilokigroup.in',
+                thumbs: ['videos/10_triloki_website_portfolio.jpg', 'videos/11_trovenza_website_portfolio.jpg', 'videos/09_travel_crm_portfolio.jpg', 'videos/05_rajaji_safari_portfolio.jpg'],
+                overview: [
+                    'Engineered for travel brands running fixed-departure group tours and custom family packages.',
+                    'Highlights live departure dates, per-person pricing, and connects every package directly to your sales WhatsApp.'
+                ],
+                features: [
+                    ['Departure Date & Pricing Cards', 'Clear per-person tiers and seat availability badges.'],
+                    ['Structured Itineraries', 'Readable day-wise breakdowns for mobile shoppers.'],
+                    ['Instant WhatsApp Quote Triggers', 'Pre-fills tour name and group size.'],
+                    ['SEO-Ready Structure', 'Clean headings and semantic HTML5.']
+                ],
+                pages: ['Home & Departures', 'Tour Catalog', 'Itinerary Detail', 'About Brand', 'Quote Form'],
+                tags: ['Travel Web', 'Conversion UX', 'Next.js']
+            },
+            'all-access-bundle': {
+                category: 'All-Access Bundle',
+                title: 'Hostbolt All-Access Bundle (All 9 Kits)',
+                lead: 'Unlock every dashboard, ERP, POS suite, and booking portal in the Hostbolt Store for one flat price — with unlimited commercial client rights and lifetime updates.',
+                inr: '₹9,999', usd: '$119',
+                video: 'videos/09_travel_crm_portfolio.mp4',
+                poster: 'videos/09_travel_crm_portfolio.jpg',
+                thumbs: ['videos/09_travel_crm_portfolio.jpg', 'videos/02_hotel_crm_portfolio.jpg', 'videos/06_retail_pos_portfolio.jpg', 'videos/11_trovenza_website_portfolio.jpg'],
+                overview: [
+                    'Built for agencies, freelancers, and product studios who want a complete library of production-tested Next.js, React, and Tailwind CSS codebases.',
+                    'Save over 45% compared to buying individual kits, and receive every future dashboard or portal added to the Hostbolt Store at no extra cost.'
+                ],
+                features: [
+                    'All 9 Production Repositories included (Travel ERP, Hotel POS, Retail POS + 6 Portals)',
+                    'Unlimited Commercial & Agency Client License',
+                    'Supabase SQL Schemas & WhatsApp API Starter Webhooks',
+                    'Lifetime Updates & Priority Setup Support'
+                ].map(x => [x.split('(')[0].trim(), x]),
+                pages: ['All 3 ERP & POS Dashboards', 'All 6 Booking & Agency Portals', 'Supabase SQL Migrations', 'WhatsApp Webhook Starters', 'Lifetime Repo Updates'],
+                tags: ['All 9 Kits', 'Agency License', 'Save 45%', 'Lifetime Updates']
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const tplId = TEMPLATES[params.get('id')] ? params.get('id') : 'travel-erp-kit';
+        const tpl = TEMPLATES[tplId];
+
+        let activeCurrency = 'INR';
+        let galleryItems = [{ type: 'video', src: tpl.video, poster: tpl.poster }, ...tpl.thumbs.slice(1).map(s => ({ type: 'img', src: s }))];
+        let galleryIdx = 0;
+
+        function renderGallery() {
+            const vid = document.getElementById('tpl-video');
+            const img = document.getElementById('tpl-slide-img');
+            const item = galleryItems[galleryIdx];
+            if (item.type === 'video') {
+                img.classList.add('hidden');
+                vid.classList.remove('hidden');
+                if (vid.getAttribute('src') !== item.src) {
+                    vid.src = item.src;
+                    vid.poster = item.poster || '';
+                    vid.play().catch(() => {});
+                }
+            } else {
+                vid.pause();
+                vid.classList.add('hidden');
+                img.src = item.src;
+                img.classList.remove('hidden');
+            }
+            document.querySelectorAll('.tpl-thumb-btn').forEach((b, idx) => {
+                b.classList.toggle('ring-2', idx === galleryIdx);
+                b.classList.toggle('ring-[#4F46E5]', idx === galleryIdx);
+            });
+        }
+
+        function stepGallery(dir) {
+            galleryIdx = (galleryIdx + dir + galleryItems.length) % galleryItems.length;
+            renderGallery();
+        }
+
+        function selectThumb(idx) {
+            galleryIdx = idx;
+            renderGallery();
+        }
+
+        function updateBuyLinks() {
+            const price = activeCurrency === 'INR' ? tpl.inr : tpl.usd;
+            document.getElementById('tpl-buy-btn').textContent = `Buy Now ${price}`;
+            const msg = encodeURIComponent(`Hi Hostbolt! I want to purchase "${tpl.title}" (${price}). Please share the payment link and repo access.`);
+            document.getElementById('tpl-buy-btn').href = `https://wa.me/917505244271?text=${msg}`;
+            const mailSub = encodeURIComponent(`Template Purchase: ${tpl.title} (${price})`);
+            document.getElementById('tpl-mail-btn').href = `mailto:hello@hostbolt.in?subject=${mailSub}&body=${msg}`;
+        }
+
+        function setCurrency(curr) {
+            activeCurrency = curr;
+            document.querySelectorAll('.currency-btn').forEach(btn => {
+                const isActive = btn.dataset.currency === curr;
+                btn.classList.toggle('bg-[#4F46E5]', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-slate-600', !isActive);
+            });
+            document.querySelectorAll('.price-tag').forEach(el => {
+                el.textContent = curr === 'INR' ? el.dataset.inr : el.dataset.usd;
+            });
+            updateBuyLinks();
+        }
+
+        document.querySelectorAll('.currency-btn').forEach(btn => {
+            btn.addEventListener('click', () => setCurrency(btn.dataset.currency));
+        });
+
+        // Populate Page
+        document.title = `${tpl.title} | Hostbolt Store`;
+        document.getElementById('tpl-crumb').textContent = tpl.title;
+        document.getElementById('tpl-title').textContent = tpl.title;
+        document.getElementById('tpl-lead').textContent = tpl.lead;
+
+        document.getElementById('tpl-thumbs').innerHTML = galleryItems
+            .map((g, idx) => `<button type="button" onclick="selectThumb(${idx})" class="tpl-thumb-btn rounded-xl overflow-hidden border border-[#DFDFD5] bg-[#EEEEEA] aspect-[16/10] cursor-pointer"><img src="${g.type === 'video' ? g.poster : g.src}" alt="" class="w-full h-full object-cover"></button>`)
+            .join('');
+
+        document.getElementById('tpl-overview').innerHTML = tpl.overview.map(p => `<p>${p}</p>`).join('');
+        document.getElementById('tpl-features').innerHTML = tpl.features
+            .map(([k, v]) => `<li class="flex items-start gap-2.5"><span class="text-[#4F46E5] font-bold mt-0.5">&bull;</span><span><strong class="text-slate-900">${k}</strong> &mdash; ${v}</span></li>`)
+            .join('');
+        document.getElementById('tpl-pages').innerHTML = tpl.pages
+            .map(p => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span><span>${p}</span></li>`)
+            .join('');
+        document.getElementById('tpl-tags').innerHTML = tpl.tags
+            .map(t => `<span class="px-2.5 py-1 rounded bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[10px] text-slate-600 uppercase">${t}</span>`)
+            .join('');
+
+        const previewBtn = document.getElementById('tpl-preview-btn');
+        if (tpl.liveUrl) {
+            previewBtn.href = tpl.liveUrl;
+            previewBtn.target = '_blank';
+            previewBtn.rel = 'noopener';
+            previewBtn.classList.remove('hidden');
+            previewBtn.classList.add('block');
+        }
+
+        // Populate Related Templates (4 others)
+        const relatedKeys = Object.keys(TEMPLATES).filter(k => k !== tplId && k !== 'all-access-bundle').slice(0, 4);
+        document.getElementById('related-grid').innerHTML = relatedKeys.map(k => {
+            const r = TEMPLATES[k];
+            return `
+                <a href="/template?id=${k}" class="hb-card rounded-2xl overflow-hidden bg-white p-3 block">
+                    <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                        <img src="${r.poster}" alt="${r.title}" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">${r.category}</p>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-display text-base font-extrabold text-slate-900 truncate">${r.title}</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="${r.inr}" data-usd="${r.usd}">${r.inr}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${r.lead}</p>
+                </a>
+            `;
+        }).join('');
+
+        renderGallery();
+        updateBuyLinks();
+    </script>
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1007,32 +1007,7 @@
         }
 
         function openTemplateModal(id) {
-            const t = STORE_TEMPLATES[id];
-            if (!t || !modal) return;
-            const price = activeCurrency === 'INR' ? t.inr : t.usd;
-            document.getElementById('modal-badge').textContent = t.badge;
-            document.getElementById('modal-title').textContent = t.title;
-            document.getElementById('modal-price').textContent = price;
-            document.getElementById('modal-summary').textContent = t.summary;
-            document.getElementById('modal-includes').innerHTML = t.includes
-                .map(i => `<li class="flex items-start gap-2.5"><span class="text-[#4F46E5] font-bold">&#10003;</span><span>${i}</span></li>`)
-                .join('');
-            document.getElementById('modal-tags').innerHTML = t.tags
-                .map(tag => `<span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono-tech text-[10px] uppercase">${tag}</span>`)
-                .join('');
-
-            if (modalVideo && t.videoUrl) {
-                modalVideo.src = t.videoUrl;
-                modalVideo.classList.remove('hidden');
-                modalVideo.play().catch(() => {});
-            }
-
-            const msg = encodeURIComponent(`Hi Hostbolt! I want to purchase "${t.title}" (${price}). Please share the payment link and repo access.`);
-            document.getElementById('modal-buy-wa').href = `https://wa.me/917505244271?text=${msg}`;
-            const mailSub = encodeURIComponent(`Template Purchase: ${t.title} (${price})`);
-            document.getElementById('modal-buy-mail').href = `mailto:hello@hostbolt.in?subject=${mailSub}&body=${msg}`;
-
-            modal.showModal();
+            window.location.href = `/template?id=${encodeURIComponent(id)}`;
         }
 
         if (modal) {
