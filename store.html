@@ -317,112 +317,186 @@
             </div>
         </section>
 
-        <!-- 5. All Templates (Filterable 4-Column Catalog) -->
-        <section id="all-templates" class="py-16 px-5 sm:px-6 bg-[#FAFAF7] border-b border-[#DFDFD5]">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">All Templates</h2>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" data-filter="all" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All (6)</button>
-                        <button type="button" data-filter="dashboards" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Dashboards &amp; CRM</button>
-                        <button type="button" data-filter="pos" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">POS &amp; Billing</button>
-                        <button type="button" data-filter="portals" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Booking Portals</button>
+        <!-- 5. Browse Templates (Left Sticky Category Sidebar + Right Search + 3-Col Grid + Load More) -->
+        <section id="all-templates" class="py-16 sm:py-20 px-5 sm:px-6 bg-[#F5F5F0] border-b border-[#DFDFD5]">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Sticky Category Sidebar -->
+                <aside class="lg:col-span-3 lg:sticky lg:top-24">
+                    <div class="bg-white border border-[#DFDFD5] rounded-2xl p-5 shadow-sm">
+                        <p class="font-display text-sm font-extrabold text-slate-900 mb-4">Category</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-filter="all" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#4F46E5] bg-[#4F46E5] text-white text-xs font-bold cursor-pointer">All Templates</button>
+                            <button type="button" data-filter="dashboards" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Dashboards &amp; CRM</button>
+                            <button type="button" data-filter="pos" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">POS &amp; Billing</button>
+                            <button type="button" data-filter="portals" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Booking Portals</button>
+                            <button type="button" data-filter="travel" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Travel &amp; Safari</button>
+                            <button type="button" data-filter="hospitality" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Hospitality</button>
+                            <button type="button" data-filter="agency" class="store-filter-btn px-3.5 py-2 rounded-full border border-[#DFDFD5] bg-white text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Agency &amp; Studio</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Search + 3-Col Template Grid + Load More -->
+                <div class="lg:col-span-9">
+                    <div class="relative mb-6">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                        <input id="catalog-search" type="search" placeholder="Search Template" aria-label="Search template catalog" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border border-[#DFDFD5] text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#4F46E5] shadow-sm">
+                    </div>
+
+                    <div id="store-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                        <!-- 1 -->
+                        <article data-category="dashboards travel" data-search="travel erp crm dashboard gst invoice supabase nextjs" onclick="openTemplateModal('travel-erp-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('travel-erp-kit');}" class="store-item group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/09_travel_crm_portfolio.mp4" poster="videos/09_travel_crm_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">ERP &amp; CRM</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Travel ERP Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;4,999" data-usd="$59">&#8377;4,999</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">B2B/B2C tour ERP with automated GST PDF invoicing and vendor ledgers.</p>
+                            </div>
+                        </article>
+
+                        <!-- 2 -->
+                        <article data-category="dashboards pos hospitality" data-search="hotel qr check in front desk pos gst kot react dashboard" onclick="openTemplateModal('hotel-pos-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('hotel-pos-kit');}" class="store-item group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/02_hotel_crm_portfolio.mp4" poster="videos/02_hotel_crm_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Hospitality POS</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Hotel QR Suite</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;3,999" data-usd="$49">&#8377;3,999</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Contactless QR guest onboarding, room board &amp; thermal KOT/GST billing.</p>
+                            </div>
+                        </article>
+
+                        <!-- 3 -->
+                        <article data-category="pos dashboards" data-search="retail pos salon showroom billing inventory commission dashboard" onclick="openTemplateModal('showroom-pos-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('showroom-pos-kit');}" class="store-item group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/06_retail_pos_portfolio.mp4" poster="videos/06_retail_pos_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Retail POS</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Showroom POS</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;3,499" data-usd="$45">&#8377;3,499</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">SKU checkout, staff commission tracking, inventory alerts &amp; WhatsApp receipts.</p>
+                            </div>
+                        </article>
+
+                        <!-- 4 -->
+                        <article data-category="portals hospitality" data-search="hotel booking portal hospitality website direct reservation" onclick="openTemplateModal('hotel-booking-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('hotel-booking-kit');}" class="store-item group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/03_hotel_website_1_portfolio.mp4" poster="videos/03_hotel_website_1_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Hospitality</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Hotel Booking Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Commission-free hotel &amp; banquet booking portal with WhatsApp handoff.</p>
+                            </div>
+                        </article>
+
+                        <!-- 5 -->
+                        <article data-category="portals travel" data-search="travel tour safari expedition package booking portal trovenza" onclick="openTemplateModal('travel-portal-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('travel-portal-kit');}" class="store-item group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/11_trovenza_website_portfolio.mp4" poster="videos/11_trovenza_website_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Travel Portal</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Trovenza UI Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Curated tour package discovery with itineraries and WhatsApp quotes.</p>
+                            </div>
+                        </article>
+
+                        <!-- 6 -->
+                        <article data-category="portals agency" data-search="architecture studio portfolio agency minimal 99 lighthouse" onclick="openTemplateModal('studio-portfolio-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('studio-portfolio-kit');}" class="store-item group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/01_lines_and_thoughts_portfolio.mp4" poster="videos/01_lines_and_thoughts_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Agency &amp; Studio</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Studio UI Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;1,999" data-usd="$25">&#8377;1,999</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Editorial portfolio grid built for studios with sub-second loads.</p>
+                            </div>
+                        </article>
+
+                        <!-- 7 (Loaded via Load More or Filter) -->
+                        <article data-category="portals travel" data-search="safari wildlife rajaji jungle booking portal" onclick="openTemplateModal('safari-portal-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('safari-portal-kit');}" class="store-item store-extra hidden group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/05_rajaji_safari_portfolio.mp4" poster="videos/05_rajaji_safari_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Travel &amp; Safari</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Safari Jeep Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,299" data-usd="$27">&#8377;2,299</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Wildlife safari zone discovery &amp; instant WhatsApp jeep slot booking.</p>
+                            </div>
+                        </article>
+
+                        <!-- 8 -->
+                        <article data-category="portals hospitality" data-search="boutique hotel rooms direct reservation aadvik" onclick="openTemplateModal('boutique-hotel-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('boutique-hotel-kit');}" class="store-item store-extra hidden group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/04_hotel_website_2_portfolio.mp4" poster="videos/04_hotel_website_2_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Hospitality</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Boutique Stay Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,199" data-usd="$25">&#8377;2,199</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Mobile-first boutique hotel template with room galleries &amp; direct booking.</p>
+                            </div>
+                        </article>
+
+                        <!-- 9 -->
+                        <article data-category="portals travel" data-search="group tour trilok packages itinerary booking portal" onclick="openTemplateModal('group-tour-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('group-tour-kit');}" class="store-item store-extra hidden group hb-card rounded-2xl overflow-hidden bg-white p-3 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="relative rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3">
+                                    <video src="videos/10_triloki_website_portfolio.mp4" poster="videos/10_triloki_website_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#09090B] flex items-center justify-center text-xs font-bold shadow">&#8599;</span>
+                                </div>
+                                <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">Travel &amp; Tours</p>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display text-base font-extrabold text-slate-900 truncate">Group Tour Kit</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Multi-destination tour discovery portal with instant WhatsApp quote triggers.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p id="store-empty" class="hidden text-center py-12 font-mono-tech text-xs text-slate-500">No templates match that filter. Try clearing your search.</p>
+
+                    <div id="load-more-wrap" class="mt-8 text-center">
+                        <button type="button" id="load-more-btn" onclick="loadMoreTemplates()" class="px-7 py-3 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                            Load More
+                        </button>
                     </div>
                 </div>
-
-                <div id="store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- 1 -->
-                    <article data-category="dashboards" data-search="travel erp crm dashboard gst invoice supabase nextjs" onclick="openTemplateModal('travel-erp-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('travel-erp-kit');}" class="store-item hb-card rounded-2xl overflow-hidden bg-white p-3.5 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3.5">
-                                <video src="videos/09_travel_crm_portfolio.mp4" poster="videos/09_travel_crm_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                            </div>
-                            <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">NEXT.JS 15 &middot; SUPABASE</p>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display text-lg font-extrabold text-slate-900">Travel ERP &amp; CRM Kit</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;4,999" data-usd="$59">&#8377;4,999</span>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">B2B/B2C tour ERP with automated GST PDF invoicing, transport vouchers, and vendor ledgers.</p>
-                        </div>
-                    </article>
-
-                    <!-- 2 -->
-                    <article data-category="dashboards pos" data-search="hotel qr check in front desk pos gst kot react dashboard" onclick="openTemplateModal('hotel-pos-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('hotel-pos-kit');}" class="store-item hb-card rounded-2xl overflow-hidden bg-white p-3.5 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3.5">
-                                <video src="videos/02_hotel_crm_portfolio.mp4" poster="videos/02_hotel_crm_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                            </div>
-                            <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">REACT &middot; THERMAL POS</p>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display text-lg font-extrabold text-slate-900">Hotel QR Check-In Suite</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;3,999" data-usd="$49">&#8377;3,999</span>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">Contactless QR guest onboarding, room occupancy board, and thermal KOT/GST billing.</p>
-                        </div>
-                    </article>
-
-                    <!-- 3 -->
-                    <article data-category="pos dashboards" data-search="retail pos salon showroom billing inventory commission dashboard" onclick="openTemplateModal('showroom-pos-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('showroom-pos-kit');}" class="store-item hb-card rounded-2xl overflow-hidden bg-white p-3.5 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3.5">
-                                <video src="videos/06_retail_pos_portfolio.mp4" poster="videos/06_retail_pos_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                            </div>
-                            <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">NEXT.JS &middot; WHATSAPP API</p>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display text-lg font-extrabold text-slate-900">Showroom POS &amp; CRM</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;3,499" data-usd="$45">&#8377;3,499</span>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">SKU/barcode checkout, staff commission tracking, inventory alerts &amp; WhatsApp receipts.</p>
-                        </div>
-                    </article>
-
-                    <!-- 4 -->
-                    <article data-category="portals" data-search="hotel booking portal hospitality website direct reservation" onclick="openTemplateModal('hotel-booking-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('hotel-booking-kit');}" class="store-item hb-card rounded-2xl overflow-hidden bg-white p-3.5 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3.5">
-                                <video src="videos/03_hotel_website_1_portfolio.mp4" poster="videos/03_hotel_website_1_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                            </div>
-                            <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">NEXT.JS &middot; LOCAL SEO</p>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display text-lg font-extrabold text-slate-900">Hotel Direct Booking Kit</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">Commission-free hotel &amp; banquet booking portal with room galleries and WhatsApp handoff.</p>
-                        </div>
-                    </article>
-
-                    <!-- 5 -->
-                    <article data-category="portals" data-search="travel tour safari expedition package booking portal template" onclick="openTemplateModal('travel-portal-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('travel-portal-kit');}" class="store-item hb-card rounded-2xl overflow-hidden bg-white p-3.5 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3.5">
-                                <video src="videos/11_trovenza_website_portfolio.mp4" poster="videos/11_trovenza_website_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                            </div>
-                            <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">NEXT.JS &middot; CONVERSION UX</p>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display text-lg font-extrabold text-slate-900">Expedition &amp; Tour Portal</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;2,499" data-usd="$29">&#8377;2,499</span>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">Curated tour package discovery with structured itineraries and pre-filled WhatsApp quotes.</p>
-                        </div>
-                    </article>
-
-                    <!-- 6 -->
-                    <article data-category="portals" data-search="architecture studio portfolio agency minimal 99 lighthouse" onclick="openTemplateModal('studio-portfolio-kit')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateModal('studio-portfolio-kit');}" class="store-item hb-card rounded-2xl overflow-hidden bg-white p-3.5 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="rounded-xl overflow-hidden bg-[#EEEEEA] aspect-[16/10] mb-3.5">
-                                <video src="videos/01_lines_and_thoughts_portfolio.mp4" poster="videos/01_lines_and_thoughts_portfolio.jpg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                            </div>
-                            <p class="font-mono-tech text-[10px] font-bold text-[#4F46E5] mb-1">99 LIGHTHOUSE &middot; MOTION</p>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display text-lg font-extrabold text-slate-900">Studio &amp; Agency UI Kit</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F0] border border-[#DFDFD5] font-mono-tech text-[11px] font-bold text-slate-900 price-tag shrink-0" data-inr="&#8377;1,999" data-usd="$25">&#8377;1,999</span>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">Minimal editorial portfolio grid built for studios and agencies with sub-second loads.</p>
-                        </div>
-                    </article>
-                </div>
-
-                <p id="store-empty" class="hidden text-center py-12 font-mono-tech text-xs text-slate-500">No templates match that filter. Try clearing your search.</p>
             </div>
         </section>
 
@@ -513,6 +587,68 @@
                 <button type="button" onclick="openTemplateModal('all-access-bundle')" class="inline-flex items-center gap-2.5 bg-white hover:bg-indigo-50 text-[#09090B] px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-colors cursor-pointer">
                     Get All Access Now &#8599;
                 </button>
+            </div>
+        </section>
+
+        <!-- 8. Frequently Asked Questions -->
+        <section class="py-16 sm:py-20 px-5 sm:px-6 bg-[#F5F5F0] border-b border-[#DFDFD5]">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-[1.08] mb-4">
+                        Frequently Asked<br>Questions
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed max-w-sm">
+                        Unlock the full potential of your projects with production dashboards and templates built for fast customization.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 bg-white border border-[#DFDFD5] rounded-2xl divide-y divide-[#DFDFD5] px-6 shadow-sm">
+                    <details class="group py-5" open>
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>What is included in each template purchase?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            You get the complete Next.js / React + Tailwind CSS source code repository, Supabase SQL schemas (where applicable), setup documentation, and a commercial license to use on client or personal projects.
+                        </p>
+                    </details>
+                    <details class="group py-5">
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>What do I get with the All-Access Bundle?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            All-Access gives you every dashboard, ERP, POS suite, and booking portal in the Hostbolt Store for a single one-time payment, plus lifetime updates and unlimited client project rights.
+                        </p>
+                    </details>
+                    <details class="group py-5">
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Can Hostbolt customize and deploy the template for me?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            Yes. If you want us to rebrand the UI, connect your own Supabase/WhatsApp Cloud API keys, and deploy to your domain, we offer a 48-hour done-for-you setup.
+                        </p>
+                    </details>
+                    <details class="group py-5">
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Can I use these templates for multiple client projects?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            Yes. Every kit includes a commercial agency license &mdash; you can build and deploy unlimited end-client websites or software, as long as you don&rsquo;t resell the raw source code as a competing template.
+                        </p>
+                    </details>
+                    <details class="group py-5">
+                        <summary class="flex items-center justify-between gap-4 font-display text-sm sm:text-base font-bold text-slate-900 cursor-pointer list-none">
+                            <span>How do I receive the files after payment?</span>
+                            <span class="text-lg font-bold text-slate-500 group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed pt-3">
+                            Immediately after UPI, card, or bank transfer confirmation via WhatsApp or email, we send your private GitHub repository invite and downloadable ZIP archive.
+                        </p>
+                    </details>
+                </div>
             </div>
         </section>
     </main>
@@ -708,23 +844,69 @@
             },
             'all-access-bundle': {
                 badge: 'Complete Bundle · Save 45%',
-                title: 'Hostbolt All-Access Bundle (All 6 Kits)',
+                title: 'Hostbolt All-Access Bundle (All Kits)',
                 inr: '₹9,999',
                 usd: '$119',
                 videoUrl: 'videos/09_travel_crm_portfolio.mp4',
                 summary: 'Every dashboard, ERP, POS suite, and booking portal in the Hostbolt Store — packaged with unlimited commercial client rights and lifetime updates.',
                 includes: [
-                    'All 6 full production repositories (ERP, Hotel POS, Retail POS + 3 Portals)',
+                    'All 9 production repositories (ERPs, Hotel POS, Retail POS + Portals)',
                     'Unlimited commercial license for client & agency projects',
                     'Supabase SQL schemas & WhatsApp API starter templates',
                     'Priority support & lifetime template updates'
                 ],
-                tags: ['All 6 Kits', 'Agency License', 'Next.js 15', 'Supabase', 'Lifetime Updates']
+                tags: ['All Kits', 'Agency License', 'Next.js 15', 'Supabase', 'Lifetime Updates']
+            },
+            'safari-portal-kit': {
+                badge: 'Travel & Safari · Next.js',
+                title: 'Safari Jeep & Zone Booking Kit',
+                inr: '₹2,299',
+                usd: '$27',
+                videoUrl: 'videos/05_rajaji_safari_portfolio.mp4',
+                summary: 'High-converting wildlife safari discovery & jeep booking template with zone guides, timings, and one-tap WhatsApp slot inquiry.',
+                includes: [
+                    'Safari zone breakdown & seasonal timing pages',
+                    'Pre-filled WhatsApp jeep booking inquiry flow',
+                    'Local SEO schema & mobile-first layout',
+                    'Full source code + lifetime updates'
+                ],
+                tags: ['Next.js', 'Tourism', 'Local SEO', 'WhatsApp CRO']
+            },
+            'boutique-hotel-kit': {
+                badge: 'Hospitality · Next.js',
+                title: 'Boutique Hotel Direct Stay Kit',
+                inr: '₹2,199',
+                usd: '$25',
+                videoUrl: 'videos/04_hotel_website_2_portfolio.mp4',
+                summary: 'Clean boutique hotel website template with room tariff cards, attraction guides, and commission-free WhatsApp reservations.',
+                includes: [
+                    'Room gallery, tariff & amenities sections',
+                    'Zero-commission direct WhatsApp booking handoff',
+                    'Fast responsive layout + SEO tags',
+                    'Full source code + setup guide'
+                ],
+                tags: ['Hospitality', 'Direct Booking', 'Tailwind CSS']
+            },
+            'group-tour-kit': {
+                badge: 'Travel & Tours · Next.js',
+                title: 'Group Tour & Package Portal Kit',
+                inr: '₹2,499',
+                usd: '$29',
+                videoUrl: 'videos/10_triloki_website_portfolio.mp4',
+                summary: 'Multi-destination group tour portal template with departure dates, pricing breakdowns, and instant WhatsApp quote capture.',
+                includes: [
+                    'Structured tour itinerary & departure date cards',
+                    'Pre-filled WhatsApp quote request buttons',
+                    'Mobile-first conversion layout',
+                    'Full source code + lifetime updates'
+                ],
+                tags: ['Travel Web', 'Conversion UX', 'Next.js']
             }
         };
 
         let activeCurrency = 'INR';
         let activeFilter = 'all';
+        let expandedAll = false;
         const modal = document.getElementById('template-modal');
         const modalVideo = document.getElementById('modal-video');
 
@@ -746,18 +928,35 @@
         });
 
         function applyStoreFilters() {
-            const q = (document.getElementById('hero-search').value || '').trim().toLowerCase();
+            const heroQ = (document.getElementById('hero-search').value || '').trim().toLowerCase();
+            const catQ = (document.getElementById('catalog-search').value || '').trim().toLowerCase();
+            const q = catQ || heroQ;
             let visibleCount = 0;
+            let hiddenExtras = 0;
+
             document.querySelectorAll('.store-item').forEach(item => {
                 const cats = (item.dataset.category || '').split(' ');
                 const text = (item.dataset.search + ' ' + item.textContent).toLowerCase();
                 const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
                 const matchSearch = !q || text.includes(q);
-                const show = matchCat && matchSearch;
+                const isExtra = item.classList.contains('store-extra');
+                const hideByLoadMore = isExtra && !expandedAll && activeFilter === 'all' && !q;
+
+                if (hideByLoadMore) hiddenExtras++;
+                const show = matchCat && matchSearch && !hideByLoadMore;
                 item.style.display = show ? '' : 'none';
+                item.classList.remove('hidden');
                 if (show) visibleCount++;
             });
+
             document.getElementById('store-empty').classList.toggle('hidden', visibleCount > 0);
+            const loadWrap = document.getElementById('load-more-wrap');
+            if (loadWrap) loadWrap.classList.toggle('hidden', hiddenExtras === 0);
+        }
+
+        function loadMoreTemplates() {
+            expandedAll = true;
+            applyStoreFilters();
         }
 
         function setActiveFilter(f) {
@@ -785,7 +984,12 @@
             btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter));
         });
 
-        document.getElementById('hero-search').addEventListener('input', () => {
+        document.getElementById('hero-search').addEventListener('input', (e) => {
+            document.getElementById('catalog-search').value = e.target.value;
+            applyStoreFilters();
+        });
+        document.getElementById('catalog-search').addEventListener('input', (e) => {
+            document.getElementById('hero-search').value = e.target.value;
             applyStoreFilters();
         });
         document.getElementById('hero-search').addEventListener('keydown', (e) => {
@@ -794,6 +998,8 @@
                 document.getElementById('all-templates').scrollIntoView({ behavior: 'smooth' });
             }
         });
+
+        applyStoreFilters();
 
         function scrollTestimonials(dir) {
             const track = document.getElementById('testimonial-track');
